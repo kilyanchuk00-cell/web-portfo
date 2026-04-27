@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 — Цикл for</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .lines-container {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        
+        hr {
+            margin: 5px auto;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📏 Задание 2</h1>
+            <p class="subtitle">Рисование линий в цикле for</p>
+        </header>
+        
+        <div class="work-box">
+            <h3 style="color: #a78bfa; margin-bottom: 20px;">🎨 10 линий, каждая длиннее предыдущей на 10px</h3>
+            
+            <div class="lines-container" id="linesContainer">
+                <!-- Линии будут нарисованы здесь -->
+            </div>
+            
+            <button class="btn" onclick="drawLines()">🔄 Перерисовать линии</button>
+            
+            <div class="code-hint">
+                <strong>📝 Код:</strong><br>
+                function drawLines() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var html = '';<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;for (var i = 1; i <= 10; i++) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var width = i * 10;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;html += '&lt;hr width="' + width + '"&gt;';<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('linesContainer').innerHTML = html;<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 2 выполнено — цикл for, function</p>
+        </footer>
+    </div>
+    
+    <script>
+        function drawLines() {
+            var html = '<h4 style="color: #cbd5e1; margin-bottom: 20px;">Линии (длина в пикселях):</h4>';
+            
+            for (var i = 1; i <= 10; i++) {
+                var width = i * 10;
+                html += '<hr style="width: ' + width + 'px; height: 3px; background: linear-gradient(90deg, #8b5cf6, #3b82f6); border: none; border-radius: 2px; margin: 10px auto;">';
+                html += '<span style="color: #64748b; font-size: 0.8em;">' + width + 'px</span><br>';
+            }
+            
+            document.getElementById('linesContainer').innerHTML = html;
+        }
+        
+        // Рисуем линии при загрузке страницы
+        window.onload = function() {
+            drawLines();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №4 — Страница 4 (Позиционирование)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .display-demo {
+            margin: 20px 0;
+        }
+        
+        .display-block {
+            display: block;
+            background: rgba(139, 92, 246, 0.3);
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #8b5cf6;
+            color: #e2e8f0;
+        }
+        
+        .display-inline {
+            display: inline;
+            background: rgba(59, 130, 246, 0.3);
+            padding: 5px 10px;
+            margin: 0 5px;
+            border: 1px solid #3b82f6;
+            color: #e2e8f0;
+        }
+        
+        .display-inline-block {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.3);
+            padding: 10px 15px;
+            margin: 5px;
+            border: 1px solid #a78bfa;
+            color: #e2e8f0;
+        }
+        
+        .float-demo {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .float-left {
+            float: left;
+            width: 150px;
+            height: 100px;
+            background: rgba(139, 92, 246, 0.4);
+            border: 2px solid #8b5cf6;
+            margin-right: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .float-right {
+            float: right;
+            width: 150px;
+            height: 100px;
+            background: rgba(59, 130, 246, 0.4);
+            border: 2px solid #3b82f6;
+            margin-left: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .clear-both {
+            clear: both;
+        }
+        
+        .position-demo {
+            margin: 30px 0;
+        }
+        
+        .position-container {
+            position: relative;
+            height: 200px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .position-relative {
+            position: relative;
+            top: 10px;
+            left: 20px;
+            background: rgba(139, 92, 246, 0.5);
+            padding: 10px;
+            color: #e2e8f0;
+            display: inline-block;
+            border-radius: 8px;
+        }
+        
+        .position-absolute {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(239, 68, 68, 0.5);
+            padding: 10px 20px;
+            color: #e2e8f0;
+            border-radius: 8px;
+            border: 1px solid #ef4444;
+        }
+        
+        .position-fixed-demo {
+            position: sticky;
+            top: 0;
+            background: rgba(168, 85, 247, 0.8);
+            padding: 10px;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную сайта</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Страница 4</h1>
+            <p>CSS-свойства: display, float, position</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="page2.html">Страница 2</a>
+            <a href="page3.html">Страница 3</a>
+            <a href="page4.html" class="active">Страница 4</a>
+            <a href="page5.html">Страница 5</a>
+        </div>
+        
+        <div class="content">
+            <h2>📱 display</h2>
+            <div class="display-demo">
+                <p style="color: #cbd5e1; margin-bottom: 15px;">Элементы с <code>display: block</code> занимают всю ширину:</p>
+                <span class="display-block">Блочный элемент 1</span>
+                <span class="display-block">Блочный элемент 2</span>
+                
+                <p style="color: #cbd5e1; margin: 20px 0 15px;">Элементы с <code>display: inline</code> располагаются в строку:</p>
+                <div class="display-inline">Инлайн 1</div>
+                <div class="display-inline">Инлайн 2</div>
+                <div class="display-inline">Инлайн 3</div>
+                
+                <p style="color: #cbd5e1; margin: 20px 0 15px;">Элементы с <code>display: inline-block</code> — в строку, но с размерами:</p>
+                <div class="display-inline-block">Inline-block 1</div>
+                <div class="display-inline-block">Inline-block 2</div>
+                <div class="display-inline-block">Inline-block 3</div>
+            </div>
+            
+            <h2 style="margin-top: 40px;">🌊 float (обтекание)</h2>
+            <div class="float-demo">
+                <div class="float-left">float: left</div>
+                <p style="color: #cbd5e1;">Этот текст обтекает блок с float: left. Текст будет располагаться справа от плавающего блока и обтекать его снизу, если текста достаточно много.</p>
+                <div class="clear-both"></div>
+            </div>
+            
+            <div class="float-demo">
+                <div class="float-right">float: right</div>
+                <p style="color: #cbd5e1;">Этот текст обтекает блок с float: right. Текст будет располагаться слева от плавающего блока и обтекать его снизу.</p>
+                <div class="clear-both"></div>
+            </div>
+            
+            <h2 style="margin-top: 40px;">📍 position</h2>
+            <div class="position-demo">
+                <p style="color: #cbd5e1; margin-bottom: 15px;">
+                    <span class="position-relative">position: relative (сдвинут на 10px вниз и 20px вправо)</span>
+                </p>
+                
+                <div class="position-container">
+                    <p style="color: #cbd5e1; padding: 15px;">Контейнер с position: relative</p>
+                    <div class="position-absolute">position: absolute (относительно контейнера)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 — Практическая работа №4 | <a href="page3.html">← Назад</a> | <a href="page5.html">Вперёд →</a></p>
+        </div>
+    </div>
+</body>
+</html>

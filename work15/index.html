@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №15 — Проверка данных формы</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .form-container {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .required {
+            color: #ef4444;
+            margin-left: 4px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-size: 0.9em;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        
+        .submit-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .image-button {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            padding: 0;
+            width: 200px;
+            height: 60px;
+        }
+        
+        .image-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #a7f3d0;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .note {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            color: #fbbf24;
+            font-size: 0.9em;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        
+        .rollover-demo {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную</a>
+    
+    <div class="container">
+        <header>
+            <h1>✅ Проверка данных формы</h1>
+            <p class="subtitle">Практическая работа №15 — Итоговая форма с валидацией</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="form-container">
+                <div class="note">
+                    <strong>*</strong> — обязательные для заполнения поля
+                </div>
+                
+                <form name="anketa" id="anketaForm">
+                    <!-- Имя -->
+                    <div class="form-group">
+                        <label>Имя <span class="required">*</span></label>
+                        <input type="text" name="name" id="name" placeholder="Введите ваше имя">
+                        <div class="error" id="nameError"></div>
+                    </div>
+                    
+                    <!-- Адрес -->
+                    <div class="form-group">
+                        <label>Адрес <span class="required">*</span></label>
+                        <input type="text" name="address" id="address" placeholder="Введите ваш адрес">
+                        <div class="error" id="addressError"></div>
+                    </div>
+                    
+                    <!-- Телефон и Email -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" name="phone" id="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                            <div class="error" id="phoneError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" id="email" placeholder="example@mail.ru">
+                            <div class="error" id="emailError"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Специальность -->
+                    <div class="form-group">
+                        <label>Специальность <span class="required">*</span></label>
+                        <select name="specialty" id="specialty">
+                            <option value="">-- Выберите специальность --</option>
+                            <option value="programmer">Программист</option>
+                            <option value="designer">Дизайнер</option>
+                            <option value="manager">Менеджер</option>
+                            <option value="teacher">Преподаватель</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <div class="error" id="specialtyError"></div>
+                    </div>
+                    
+                    <!-- Опыт работы -->
+                    <div class="form-group">
+                        <label>Опыт работы</label>
+                        <div style="display: flex; gap: 20px; margin-top: 10px;">
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="radio" name="experience" value="none" checked> Нет опыта
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="radio" name="experience" value="1-3"> 1-3 года
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="radio" name="experience" value="3-5"> 3-5 лет
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="radio" name="experience" value="5+"> Более 5 лет
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Навыки -->
+                    <div class="form-group">
+                        <label>Навыки</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;">
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="checkbox" name="skills" value="html"> HTML/CSS
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="checkbox" name="skills" value="js"> JavaScript
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="checkbox" name="skills" value="php"> PHP
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="checkbox" name="skills" value="python"> Python
+                            </label>
+                            <label style="display: flex; align-items: center; color: #cbd5e1;">
+                                <input type="checkbox" name="skills" value="sql"> SQL
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- О себе -->
+                    <div class="form-group">
+                        <label>О себе</label>
+                        <textarea name="about" id="about" rows="4" placeholder="Расскажите о себе..."></textarea>
+                    </div>
+                    
+                    <!-- Кнопка отправки -->
+                    <div class="submit-area">
+                        <button type="submit" class="image-button" id="submitButton" 
+                                onmouseover="rollOver()" 
+                                onmouseout="rollOut()"
+                                onclick="return false">
+                            <!-- SVG-кнопка вместо картинки -->
+                            <svg id="buttonSvg" width="200" height="60" viewBox="0 0 200 60">
+                                <rect x="0" y="0" width="200" height="60" rx="30" 
+                                      fill="url(#btnGrad)" stroke="#a78bfa" stroke-width="2"/>
+                                <defs>
+                                    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8b5cf6"/>
+                                        <stop offset="100%" style="stop-color:#3b82f6"/>
+                                    </linearGradient>
+                                    <linearGradient id="btnGradHover" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#a78bfa"/>
+                                        <stop offset="100%" style="stop-color:#60a5fa"/>
+                                    </linearGradient>
+                                </defs>
+                                <text x="100" y="35" font-family="Arial" font-size="18" 
+                                      fill="white" text-anchor="middle" font-weight="bold">
+                                    Отправить
+                                </text>
+                            </svg>
+                        </button>
+                        <p style="color: #64748b; margin-top: 10px; font-size: 0.9em;">
+                            Наведите на кнопку — она изменит цвет (эффект RollOver)
+                        </p>
+                    </div>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    <h3 style="color: #10b981; margin-bottom: 15px;">✅ Форма успешно отправлена!</h3>
+                    <div id="formData"></div>
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Валидация формы:</strong><br>
+                • Имя — обязательно<br>
+                • Адрес — обязательно<br>
+                • Специальность — обязательно<br>
+                • Email — если указан, должен содержать @<br>
+                • Телефон — если указан, проверка формата<br>
+                <br>
+                <strong>🎨 RollOver эффект:</strong> при наведении кнопка меняет цвет
+            </div>
+        </div>
+        
+        <footer>
+            <p>Практическая работа №15 — итоговая форма с валидацией и RollOver</p>
+        </footer>
+    </div>
+    
+    <script>
+        // RollOver эффект
+        function rollOver() {
+            var rect = document.querySelector('#buttonSvg rect');
+            rect.setAttribute('fill', 'url(#btnGradHover)');
+        }
+        
+        function rollOut() {
+            var rect = document.querySelector('#buttonSvg rect');
+            rect.setAttribute('fill', 'url(#btnGrad)');
+        }
+        
+        // Валидация формы
+        function validateForm(event) {
+            if (event) event.preventDefault();
+            
+            // Получаем значения полей
+            var name = document.getElementById('name').value.trim();
+            var address = document.getElementById('address').value.trim();
+            var specialty = document.getElementById('specialty').value;
+            var email = document.getElementById('email').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            
+            // Сбрасываем ошибки
+            clearErrors();
+            
+            var isValid = true;
+            
+            // Проверка имени
+            if (name === '') {
+                document.getElementById('nameError').textContent = '❌ Поле "Имя" обязательно для заполнения';
+                document.getElementById('name').focus();
+                isValid = false;
+            }
+            
+            // Проверка адреса
+            if (isValid && address === '') {
+                document.getElementById('addressError').textContent = '❌ Поле "Адрес" обязательно для заполнения';
+                if (isValid) document.getElementById('address').focus();
+                isValid = false;
+            }
+            
+            // Проверка специальности
+            if (isValid && specialty === '') {
+                document.getElementById('specialtyError').textContent = '❌ Выберите специальность';
+                if (isValid) document.getElementById('specialty').focus();
+                isValid = false;
+            }
+            
+            // Проверка email (если указан)
+            if (isValid && email !== '') {
+                if (!email.includes('@') || !email.includes('.')) {
+                    document.getElementById('emailError').textContent = '❌ Некорректный email (должен содержать @ и точку)';
+                    if (isValid) document.getElementById('email').focus();
+                    isValid = false;
+                }
+            }
+            
+            // Проверка телефона (если указан)
+            if (isValid && phone !== '') {
+                var phonePattern = /^[\d\s\+\-\(\)]{10,}$/;
+                if (!phonePattern.test(phone)) {
+                    document.getElementById('phoneError').textContent = '⚠️ Проверьте формат телефона';
+                    if (isValid) document.getElementById('phone').focus();
+                    isValid = false;
+                }
+            }
+            
+            if (isValid) {
+                showSuccess();
+            }
+            
+            return false;
+        }
+        
+        function clearErrors() {
+            var errors = document.getElementsByClassName('error');
+            for (var i = 0; i < errors.length; i++) {
+                errors[i].textContent = '';
+            }
+            document.getElementById('successMessage').classList.remove('show');
+        }
+        
+        function showSuccess() {
+            var name = document.getElementById('name').value.trim();
+            var address = document.getElementById('address').value.trim();
+            var specialty = document.getElementById('specialty').value;
+            var specialtyText = document.getElementById('specialty').options[document.getElementById('specialty').selectedIndex].text;
+            var email = document.getElementById('email').value.trim() || 'не указан';
+            var phone = document.getElementById('phone').value.trim() || 'не указан';
+            
+            var experience = document.querySelector('input[name="experience"]:checked');
+            var experienceText = experience ? experience.parentElement.textContent.trim() : 'не указан';
+            
+            var skills = document.querySelectorAll('input[name="skills"]:checked');
+            var skillsList = [];
+            for (var i = 0; i < skills.length; i++) {
+                skillsList.push(skills[i].parentElement.textContent.trim());
+            }
+            var skillsText = skillsList.length > 0 ? skillsList.join(', ') : 'не указаны';
+            
+            var about = document.getElementById('about').value.trim() || 'не указано';
+            
+            var html = '<table style="width: 100%; color: #cbd5e1; text-align: left;">';
+            html += '<tr><td style="padding: 5px;"><strong>Имя:</strong></td><td>' + name + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Адрес:</strong></td><td>' + address + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Телефон:</strong></td><td>' + phone + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Email:</strong></td><td>' + email + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Специальность:</strong></td><td>' + specialtyText + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Опыт работы:</strong></td><td>' + experienceText + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>Навыки:</strong></td><td>' + skillsText + '</td></tr>';
+            html += '<tr><td style="padding: 5px;"><strong>О себе:</strong></td><td>' + about + '</td></tr>';
+            html += '</table>';
+            
+            document.getElementById('formData').innerHTML = html;
+            document.getElementById('successMessage').classList.add('show');
+            
+            // Прокручиваем к сообщению
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Привязываем обработчик к кнопке
+        document.getElementById('submitButton').addEventListener('click', validateForm);
+        
+        // Сброс ошибок при вводе
+        document.getElementById('name').addEventListener('input', function() {
+            document.getElementById('nameError').textContent = '';
+        });
+        document.getElementById('address').addEventListener('input', function() {
+            document.getElementById('addressError').textContent = '';
+        });
+        document.getElementById('specialty').addEventListener('change', function() {
+            document.getElementById('specialtyError').textContent = '';
+        });
+        document.getElementById('email').addEventListener('input', function() {
+            document.getElementById('emailError').textContent = '';
+        });
+        document.getElementById('phone').addEventListener('input', function() {
+            document.getElementById('phoneError').textContent = '';
+        });
+    </script>
+</body>
+</html>

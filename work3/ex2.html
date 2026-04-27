@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 — Внешний скрипт</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .content-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .content-box p {
+            color: #cbd5e1;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        
+        .script-block {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #60a5fa;
+            color: #93c5fd;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📁 Задание 2</h1>
+            <p class="subtitle">Подключение внешнего JavaScript файла</p>
+        </header>
+        
+        <div class="content-box">
+            <p>Это первый абзац. Скрипт подключается из внешнего файла <code style="color: #fbbf24;">main.js</code>.</p>
+            
+            <!-- Подключение внешнего скрипта -->
+            <script src="main.js"></script>
+            
+            <p>Это второй абзац. Он появился после выполнения внешнего скрипта.</p>
+            
+            <div class="script-block">
+                <strong>📌 Код в main.js:</strong><br>
+                alert("📁 Это сообщение из внешнего файла main.js!");<br>
+                document.write("&lt;p style='color: #60a5fa; font-weight: bold;'&gt;📄 Это сообщение выведено через внешний скрипт main.js!&lt;/p&gt;");
+            </div>
+            
+            <div class="script-block" style="border-left-color: #10b981; color: #a7f3d0;">
+                <strong>🔗 Как подключить внешний скрипт:</strong><br>
+                &lt;script src="main.js"&gt;&lt;/script&gt;
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 2 выполнено — внешний скрипт main.js</p>
+        </footer>
+    </div>
+</body>
+</html>

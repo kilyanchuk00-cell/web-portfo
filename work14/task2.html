@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 — Анкета читателя</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .questionnaire {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .input-group input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.1em;
+        }
+        
+        .checkbox-group {
+            margin: 25px 0;
+        }
+        
+        .checkbox-group h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-option {
+            margin: 12px 0;
+        }
+        
+        .checkbox-option input {
+            margin-right: 12px;
+            accent-color: #8b5cf6;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .checkbox-option label {
+            color: #cbd5e1;
+            display: inline;
+            font-size: 1.1em;
+        }
+        
+        .result-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        .result-box h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+        
+        .selected-items {
+            color: #e2e8f0;
+            line-height: 1.8;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📋 Задание 2</h1>
+            <p class="subtitle">Анкета читателя (флажки checkbox)</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="questionnaire">
+                <div class="input-group">
+                    <label>📖 Название любимого журнала или газеты:</label>
+                    <input type="text" id="publication" placeholder="Введите название" value="Наука и жизнь">
+                </div>
+                
+                <div class="checkbox-group">
+                    <h3>📌 Что Вас привлекает в издании?</h3>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="style" value="Стиль подачи материала" onchange="updateSelection()">
+                        <label for="style">🎨 Стиль подачи материала</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="reliability" value="Достоверность информации" onchange="updateSelection()">
+                        <label for="reliability">✅ Достоверность информации</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="design" value="Дизайн и оформление" onchange="updateSelection()">
+                        <label for="design">🖌️ Дизайн и оформление</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="price" value="Доступная цена" onchange="updateSelection()">
+                        <label for="price">💰 Доступная цена</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="authors" value="Известные авторы" onchange="updateSelection()">
+                        <label for="authors">✍️ Известные авторы</label>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="updateSelection()">📊 Показать выбранное</button>
+                
+                <div class="result-box">
+                    <h3>📝 Ваш выбор:</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 10px;">
+                        Любимое издание: <strong id="displayPublication">Наука и жизнь</strong>
+                    </p>
+                    <p style="color: #a78bfa; margin-bottom: 10px;">Вас привлекает:</p>
+                    <div class="selected-items" id="selectedItems">
+                        Ничего не выбрано
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Обработка флажков:</strong><br>
+                var selected = [];<br>
+                if (document.getElementById('style').checked) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;selected.push('Стиль подачи');<br>
+                }<br>
+                // ... и так для каждого флажка
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 2 выполнено — флажки checkbox</p>
+        </footer>
+    </div>
+    
+    <script>
+        function updateSelection() {
+            var publication = document.getElementById('publication').value || '(не указано)';
+            document.getElementById('displayPublication').textContent = publication;
+            
+            var selected = [];
+            
+            if (document.getElementById('style').checked) {
+                selected.push('🎨 Стиль подачи материала');
+            }
+            if (document.getElementById('reliability').checked) {
+                selected.push('✅ Достоверность информации');
+            }
+            if (document.getElementById('design').checked) {
+                selected.push('🖌️ Дизайн и оформление');
+            }
+            if (document.getElementById('price').checked) {
+                selected.push('💰 Доступная цена');
+            }
+            if (document.getElementById('authors').checked) {
+                selected.push('✍️ Известные авторы');
+            }
+            
+            var itemsDiv = document.getElementById('selectedItems');
+            if (selected.length === 0) {
+                itemsDiv.innerHTML = '<span style="color: #64748b;">Ничего не выбрано</span>';
+            } else {
+                var html = '<ul style="margin-left: 20px;">';
+                for (var i = 0; i < selected.length; i++) {
+                    html += '<li>' + selected[i] + '</li>';
+                }
+                html += '</ul>';
+                itemsDiv.innerHTML = html;
+            }
+        }
+        
+        // При изменении названия издания
+        document.getElementById('publication').addEventListener('input', updateSelection);
+        
+        window.onload = function() {
+            updateSelection();
+        };
+    </script>
+</body>
+</html>

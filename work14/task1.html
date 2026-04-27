@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1 — Площадь фигур</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .calculator {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.1em;
+        }
+        
+        .radio-group {
+            margin: 25px 0;
+        }
+        
+        .radio-group h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+        
+        .radio-option {
+            margin: 10px 0;
+        }
+        
+        .radio-option input {
+            margin-right: 10px;
+            accent-color: #8b5cf6;
+        }
+        
+        .radio-option label {
+            color: #cbd5e1;
+            display: inline;
+        }
+        
+        .result-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 2em;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📐 Задание 1</h1>
+            <p class="subtitle">Вычисление площади фигуры (переключатели radio)</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="calculator">
+                <div class="input-group">
+                    <label>Введите значение (сторона / радиус):</label>
+                    <input type="number" id="valueInput" value="5" min="0" step="0.1">
+                </div>
+                
+                <div class="radio-group">
+                    <h3>Выберите фигуру:</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="figure" id="square" value="square" checked onchange="calculateArea()">
+                        <label for="square">⬛ Квадрат (S = a²)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="figure" id="circle" value="circle" onchange="calculateArea()">
+                        <label for="circle">⚪ Круг (S = πr²)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="figure" id="triangle" value="triangle" onchange="calculateArea()">
+                        <label for="triangle">🔺 Равносторонний треугольник (S = √3/4 · a²)</label>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="calculateArea()">Вычислить площадь</button>
+                
+                <div class="result-box">
+                    <h3 style="color: #a78bfa; margin-bottom: 15px;">📊 Площадь</h3>
+                    <div class="result-value" id="areaResult">25.00</div>
+                    <p id="areaFormula" style="color: #94a3b8; margin-top: 10px;"></p>
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Обработка переключателей:</strong><br>
+                var figure = document.querySelector('input[name="figure"]:checked').value;<br>
+                if (figure === 'square') area = a * a;<br>
+                else if (figure === 'circle') area = Math.PI * a * a;<br>
+                else if (figure === 'triangle') area = Math.sqrt(3) / 4 * a * a;
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 1 выполнено — переключатели radio</p>
+        </footer>
+    </div>
+    
+    <script>
+        function calculateArea() {
+            var a = parseFloat(document.getElementById('valueInput').value) || 0;
+            var figure = document.querySelector('input[name="figure"]:checked').value;
+            
+            var area;
+            var formula;
+            
+            if (figure === 'square') {
+                area = a * a;
+                formula = 'S = a² = ' + a + '² = ' + area.toFixed(4);
+            } else if (figure === 'circle') {
+                area = Math.PI * a * a;
+                formula = 'S = πr² = π · ' + a + '² = ' + area.toFixed(4);
+            } else if (figure === 'triangle') {
+                area = Math.sqrt(3) / 4 * a * a;
+                formula = 'S = √3/4 · a² = ' + area.toFixed(4);
+            }
+            
+            document.getElementById('areaResult').textContent = area.toFixed(4);
+            document.getElementById('areaFormula').textContent = formula;
+        }
+        
+        window.onload = function() {
+            calculateArea();
+        };
+        
+        // При изменении значения в поле ввода
+        document.getElementById('valueInput').addEventListener('input', calculateArea);
+    </script>
+</body>
+</html>

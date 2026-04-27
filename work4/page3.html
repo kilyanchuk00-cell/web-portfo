@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №4 — Страница 3 (Блоки)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .box-demo {
+            margin: 25px 0;
+        }
+        
+        .demo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+            align-items: flex-start;
+        }
+        
+        .box {
+            background: rgba(139, 92, 246, 0.2);
+            width: 150px;
+            text-align: center;
+            color: #e2e8f0;
+        }
+        
+        .box-padding {
+            padding: 20px;
+            border: 2px solid #8b5cf6;
+        }
+        
+        .box-padding-different {
+            padding: 10px 20px 30px 40px;
+            border: 2px solid #3b82f6;
+        }
+        
+        .box-margin {
+            margin: 30px;
+            padding: 10px;
+            border: 2px solid #a78bfa;
+        }
+        
+        .box-margin-different {
+            margin: 10px 30px 50px 20px;
+            padding: 10px;
+            border: 2px solid #60a5fa;
+        }
+        
+        .box-border-solid {
+            border: 4px solid #8b5cf6;
+            padding: 15px;
+        }
+        
+        .box-border-dashed {
+            border: 4px dashed #3b82f6;
+            padding: 15px;
+        }
+        
+        .box-border-dotted {
+            border: 4px dotted #a78bfa;
+            padding: 15px;
+        }
+        
+        .box-border-double {
+            border: 6px double #c084fc;
+            padding: 15px;
+        }
+        
+        .box-border-radius {
+            border: 3px solid #8b5cf6;
+            padding: 15px;
+            border-radius: 20px;
+        }
+        
+        .box-border-radius-circle {
+            border: 3px solid #3b82f6;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .explanation {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 12px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную сайта</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📦 Страница 3</h1>
+            <p>CSS-свойства: margin, padding, border</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="page2.html">Страница 2</a>
+            <a href="page3.html" class="active">Страница 3</a>
+            <a href="page4.html">Страница 4</a>
+            <a href="page5.html">Страница 5</a>
+        </div>
+        
+        <div class="content">
+            <h2>📏 margin (внешние отступы)</h2>
+            <div class="demo-row">
+                <div class="box box-margin">margin: 30px (со всех сторон)</div>
+                <div class="box box-margin-different">margin: 10px 30px 50px 20px (верх, право, низ, лево)</div>
+            </div>
+            <div class="explanation">
+                <strong>margin</strong> — внешний отступ от границы элемента до соседних элементов или родителя.
+            </div>
+            
+            <h2 style="margin-top: 40px;">📐 padding (внутренние отступы)</h2>
+            <div class="demo-row">
+                <div class="box box-padding">padding: 20px (со всех сторон)</div>
+                <div class="box box-padding-different">padding: 10px 20px 30px 40px (верх, право, низ, лево)</div>
+            </div>
+            <div class="explanation">
+                <strong>padding</strong> — внутренний отступ от границы элемента до его содержимого.
+            </div>
+            
+            <h2 style="margin-top: 40px;">🔲 border (границы)</h2>
+            <div class="demo-row">
+                <div class="box box-border-solid">solid (сплошная)</div>
+                <div class="box box-border-dashed">dashed (пунктир)</div>
+                <div class="box box-border-dotted">dotted (точки)</div>
+                <div class="box box-border-double">double (двойная)</div>
+            </div>
+            
+            <h2 style="margin-top: 40px;">⚪ border-radius (скругление)</h2>
+            <div class="demo-row">
+                <div class="box box-border-radius">border-radius: 20px</div>
+                <div class="box box-border-radius-circle">border-radius: 50%</div>
+            </div>
+            <div class="explanation">
+                <strong>border-radius</strong> — скругляет углы элемента. При 50% создаёт круг (если ширина = высоте).
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 — Практическая работа №4 | <a href="page2.html">← Назад</a> | <a href="page4.html">Вперёд →</a></p>
+        </div>
+    </div>
+</body>
+</html>

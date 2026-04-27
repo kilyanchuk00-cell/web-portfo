@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №4 — Главная страница</title>
+    <!-- СПОСОБ 3: Внешняя таблица стилей -->
+    <link rel="stylesheet" href="style.css">
+    <!-- СПОСОБ 2: Внутренняя таблица стилей -->
+    <style>
+        /* Дополнительные стили для главной страницы */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+            padding: 25px;
+            border-radius: 16px;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .highlight-box h3 {
+            color: #c084fc;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную сайта</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Главная страница</h1>
+            <p>Практическая работа №4 — Система документов с CSS</p>
+        </div>
+        
+        <!-- Навигационное меню -->
+        <div class="nav-menu">
+            <a href="index.html" class="active">Главная</a>
+            <a href="page2.html">Страница 2</a>
+            <a href="page3.html">Страница 3</a>
+            <a href="page4.html">Страница 4</a>
+            <a href="page5.html">Страница 5</a>
+        </div>
+        
+        <div class="content">
+            <h2>📋 Добро пожаловать!</h2>
+            
+            <!-- СПОСОБ 1: Встроенный стиль (inline) -->
+            <p style="font-size: 1.3em; color: #fbbf24; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.3);">
+                ✨ Этот текст оформлен ВСТРОЕННЫМ стилем (способ 1 — атрибут style)
+            </p>
+            
+            <p>Это главная страница системы из пяти связанных документов. Все страницы оформлены с использованием CSS тремя способами:</p>
+            
+            <div class="highlight-box">
+                <h3>🎨 Три способа подключения CSS:</h3>
+                <ul class="styled-list">
+                    <li><strong>Способ 1 (inline):</strong> стиль задан через атрибут style прямо в теге (жёлтый текст выше)</li>
+                    <li><strong>Способ 2 (внутренний):</strong> стили в теге &lt;style&gt; в &lt;head&gt; (этот блок с градиентным фоном)</li>
+                    <li><strong>Способ 3 (внешний):</strong> подключение внешнего файла style.css (всё остальное оформление)</li>
+                </ul>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📄 Страница 1</h3>
+                    <p>Главная страница с описанием трёх способов подключения CSS.</p>
+                </div>
+                <div class="card">
+                    <h3>📄 Страница 2</h3>
+                    <p>Информация о CSS-свойствах для работы с текстом.</p>
+                </div>
+                <div class="card">
+                    <h3>📄 Страница 3</h3>
+                    <p>CSS-свойства для блоков: margin, padding, border.</p>
+                </div>
+                <div class="card">
+                    <h3>📄 Страница 4</h3>
+                    <p>Позиционирование элементов: display, float, position.</p>
+                </div>
+                <div class="card">
+                    <h3>📄 Страница 5</h3>
+                    <p>Работа с фоном и градиентами в CSS.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 — Практическая работа №4 | <a href="../index.html">Вернуться в практикум</a></p>
+        </div>
+    </div>
+</body>
+</html>

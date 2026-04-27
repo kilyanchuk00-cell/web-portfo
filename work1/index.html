@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашняя страница студента | Web-практикум</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Дополнительные стили для страницы с информацией */
+        .student-container {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .student-photo {
+            float: right;
+            margin: 0 0 25px 25px;
+            border-radius: 20px;
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border: 3px solid #8b5cf6;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        h2 {
+            color: #a78bfa;
+            border-left: 4px solid #8b5cf6;
+            padding-left: 18px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        h3 {
+            color: #cbd5e1;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        p, li, dd, dt {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        
+        strong {
+            color: #e2e8f0;
+        }
+        
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: #a78bfa;
+            text-decoration: underline;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+            margin: 30px 0;
+        }
+        
+        ul, ol, dl {
+            margin-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        dt {
+            font-weight: 600;
+            color: #a78bfa;
+            margin-top: 10px;
+        }
+        
+        dd {
+            margin-left: 25px;
+            margin-bottom: 10px;
+        }
+        
+        blockquote {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 20px 25px;
+            border-radius: 16px;
+            font-style: italic;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #cbd5e1;
+        }
+        
+        pre {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            color: #a5b4fc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            margin: 20px 0;
+        }
+        
+        address {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            font-style: normal;
+            margin-top: 30px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            color: #94a3b8;
+        }
+        
+        .text-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .text-demo span {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 8px 15px;
+            border-radius: 30px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную</a>
+    
+    <div class="container">
+        <header>
+            <h1>👨‍🎓 Домашняя страница студента</h1>
+            <p class="subtitle">Практическая работа №1 — Основы HTML</p>
+        </header>
+        
+        <div class="student-container">
+            <!-- Фото студента -->
+            <img src="https://uznayvse.ru/images/catalog/2022/3/ivan-zolo_0.jpg" alt="Фото студента" class="student-photo">
+            
+            <!-- Информация о владельце -->
+            <h2>📋 Информация о владельце</h2>
+            <p><strong>ФИО:</strong> Иванов Иван Иванович</p>
+            <p><strong>Дата рождения:</strong> 15.05.2005</p>
+            <p><strong>Город:</strong> Красноярск</p>
+            
+            <p>
+                <strong>📧 Электронная почта:</strong> 
+                <a href="mailto:ivanov@student.ru">ivanov@student.ru</a>
+            </p>
+            
+            <p>
+                <strong>🔗 Ссылки:</strong><br>
+                • <a href="#">Рабочая страница</a><br>
+                • <a href="https://www.sfu-kras.ru" target="_blank">Сайт СФУ</a>
+            </p>
+            
+            <hr>
+            
+            <!-- ВУЗ -->
+            <h2>🏛 Мой ВУЗ</h2>
+            <p><strong>Российский Государственный Университет Туризма и Сервиса</strong> — филиал СФУ</p>
+            <p>Направление: ИС22-02 — Информационные системы и программирование</p>
+            
+            
+            <!-- Группа -->
+            <h2>👥 Моя группа</h2>
+            <p><strong>Группа:</strong> ИС 22-02</p>
+            
+            <h3>Состав группы:</h3>
+            <ul>
+                <li>Иванов Михаил</li>
+                <li>Золочевский Иван</li>
+                <li>Новиков Максим</li>
+                <li>Кильянчук Александр</li>
+            </ul>
+            
+            <!-- Профессия -->
+            <h2>💼 Моя будущая профессия</h2>
+            <p><strong>Программист</strong> / <strong>Web-разработчик</strong></p>
+            
+            <h3>Ключевые навыки:</h3>
+            <ol>
+                <li>Python и JavaScript</li>
+                <li>HTML, CSS</li>
+                <li>Базы данных SQL</li>
+                <li>Методика преподавания</li>
+            </ol>
+            
+            <!-- Хобби -->
+            <h2>🎯 Мои увлечения</h2>
+            <dl>
+                <dt>🏀 Баскетбол</dt>
+                <dd>Играю в студенческой команде.</dd>
+                <dt>💻 Программирование</dt>
+                <dd>Создаю веб-приложения.</dd>
+                <dt>📚 Чтение</dt>
+                <dd>Научная фантастика и техлитература.</dd>
+            </dl>
+            
+            <!-- Цитата -->
+            <blockquote>
+                «Образование — это самое мощное оружие, которое вы можете использовать, 
+                чтобы изменить мир.» <br>— Нельсон Мандела
+            </blockquote>
+            
+            <!-- Расписание -->
+            <h3>📅 Моё расписание:</h3>
+            <pre>
+ПН: 09:00-10:30 — Программирование
+     10:45-12:15 — Высшая математика
+
+ВТ: 09:00-10:30 — Web-технологии
+     10:45-12:15 — Базы данных
+            </pre>
+            
+            <!-- Форматирование текста -->
+            <h3>🎨 Примеры форматирования:</h3>
+            <div class="text-demo">
+                <span><b>Жирный</b></span>
+                <span><i>Курсив</i></span>
+                <span><u>Подчёркнутый</u></span>
+                <span><strong>Важный</strong></span>
+                <span><em>Выделенный</em></span>
+                <span><big>Крупный</big></span>
+                <span><small>Мелкий</small></span>
+                <span><tt>Моноширинный</tt></span>
+            </div>
+            <p>H<sub>2</sub>O и x<sup>2</sup> + 2x + 1 = 0</p>
+            
+            <hr>
+            
+            <!-- Адрес -->
+            <address>
+                © 2026, Иванов Иван Иванович<br>
+                Email: ivanov@student.ru
+            </address>
+        </div>
+        
+        <footer>
+            <p>Практическая работа №1 — выполнена с использованием HTML и CSS</p>
+        </footer>
+    </div>
+</body>
+</html>

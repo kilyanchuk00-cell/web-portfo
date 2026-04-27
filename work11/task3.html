@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3 — Расстояние до точки (Select)</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: inline-block;
+            width: 80px;
+            font-size: 1.1em;
+        }
+        
+        .input-group input {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.1em;
+            width: 150px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input::selection {
+            background: #8b5cf6;
+            color: white;
+        }
+        
+        .result-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 2em;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .point-input {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        
+        .hint-text {
+            color: #64748b;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📏 Задание 3</h1>
+            <p class="subtitle">Расстояние от точки до начала координат (событие Select)</p>
+        </header>
+        
+        <div class="work-box">
+            <p style="color: #cbd5e1; margin-bottom: 30px; text-align: center; font-size: 1.1em;">
+                Введите координаты точки.<br>
+                <strong>При выделении текста в любом поле — расстояние пересчитывается!</strong>
+            </p>
+            
+            <div class="point-input">
+                <h3 style="color: #a78bfa; margin-bottom: 20px; text-align: center;">📍 Координаты точки</h3>
+                
+                <div class="input-group">
+                    <label>X:</label>
+                    <input type="text" id="pointX" value="3" onselect="calculateDistance()">
+                </div>
+                <div class="input-group">
+                    <label>Y:</label>
+                    <input type="text" id="pointY" value="4" onselect="calculateDistance()">
+                </div>
+                
+                <p class="hint-text">💡 Выделите текст в поле мышкой или дважды кликните — сработает событие Select</p>
+            </div>
+            
+            <div class="result-box">
+                <h3>📐 Расстояние до начала координат (0, 0)</h3>
+                <div class="result-value" id="distanceResult">5.0000</div>
+                <p style="color: #94a3b8; margin-top: 10px;">Формула: d = √(x² + y²)</p>
+            </div>
+            
+            <button class="btn" onclick="calculateDistance()">🔄 Пересчитать</button>
+            
+            <div class="code-hint">
+                <strong>📝 Обработчик:</strong> onselect="calculateDistance()"<br>
+                <strong>📝 Формула:</strong> distance = Math.sqrt(x*x + y*y)
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 3 выполнено — событие Select</p>
+        </footer>
+    </div>
+    
+    <script>
+        function calculateDistance() {
+            var x = parseFloat(document.getElementById('pointX').value) || 0;
+            var y = parseFloat(document.getElementById('pointY').value) || 0;
+            
+            var distance = Math.sqrt(x*x + y*y);
+            
+            document.getElementById('distanceResult').textContent = distance.toFixed(4);
+        }
+        
+        // Вычисляем при загрузке
+        window.onload = function() {
+            calculateDistance();
+        };
+    </script>
+</body>
+</html>

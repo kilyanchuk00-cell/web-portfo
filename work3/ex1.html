@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1 — Alert и document.write</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .content-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .content-box p {
+            color: #cbd5e1;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        
+        .script-block {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #fbbf24;
+            color: #fbbf24;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📝 Задание 1</h1>
+            <p class="subtitle">Alert между абзацами и вывод в документ</p>
+        </header>
+        
+        <div class="content-box">
+            <p>Это первый абзац с произвольным текстом. JavaScript позволяет делать страницы интерактивными.</p>
+            
+            <!-- Скрипт между абзацами -->
+            <script>
+                // Вывод приветствия в диалоговом окне
+                alert("👋 Привет! Это сообщение из диалогового окна!");
+            </script>
+            
+            <p>Это второй абзац. Он появился после того, как вы закрыли диалоговое окно. Скрипт был выполнен между абзацами.</p>
+            
+            <div class="script-block">
+                <strong>📌 Код скрипта:</strong><br>
+                &lt;script&gt;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;alert("👋 Привет! Это сообщение из диалогового окна!");<br>
+                &lt;/script&gt;
+            </div>
+            
+            <hr style="border-color: rgba(139, 92, 246, 0.3); margin: 30px 0;">
+            
+            <h3 style="color: #a78bfa; margin-bottom: 15px;">📄 Вывод в окно браузера:</h3>
+            
+            <script>
+                // Вывод приветствия в тело документа
+                document.write("<p style='color: #a78bfa; font-weight: bold;'>✨ Добро пожаловать на страницу! Это сообщение выведено через document.write().</p>");
+            </script>
+            
+            <div class="script-block">
+                <strong>📌 Код скрипта:</strong><br>
+                &lt;script&gt;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;document.write("✨ Добро пожаловать на страницу!");<br>
+                &lt;/script&gt;
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 1 выполнено — alert + document.write</p>
+        </footer>
+    </div>
+</body>
+</html>

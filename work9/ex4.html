@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1 — Условные операторы</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .demo-section {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .demo-section h3 {
+            color: #a78bfa;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: inline-block;
+            width: 100px;
+        }
+        
+        .input-group input {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1em;
+            width: 150px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+        
+        .result {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            color: #e2e8f0;
+            font-size: 1.2em;
+            border-left: 4px solid #8b5cf6;
+        }
+        
+        .password-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔀 Задание 1</h1>
+            <p class="subtitle">Условные операторы if-else</p>
+        </header>
+        
+        <div class="work-box">
+            <!-- Часть 1: Максимальное число -->
+            <div class="demo-section">
+                <h3>📊 Часть 1. Поиск максимального числа</h3>
+                
+                <div class="input-group">
+                    <label>Число X:</label>
+                    <input type="number" id="numX" placeholder="Введите число">
+                </div>
+                <div class="input-group">
+                    <label>Число Y:</label>
+                    <input type="number" id="numY" placeholder="Введите число">
+                </div>
+                
+                <button class="btn" onclick="findMax()">Найти максимум</button>
+                <button class="btn-secondary" onclick="findMaxWithEqual()">С проверкой на равенство</button>
+                
+                <div id="maxResult" class="result">
+                    Введите числа и нажмите кнопку
+                </div>
+            </div>
+            
+            <!-- Часть 2: Проверка пароля -->
+            <div class="demo-section">
+                <h3>🔐 Часть 2. Проверка пароля</h3>
+                <p style="color: #cbd5e1; margin-bottom: 20px;">Правильный пароль: <code style="color: #fbbf24;">student2024</code></p>
+                
+                <div class="input-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="passwordInput" placeholder="Введите пароль">
+                </div>
+                
+                <button class="btn" onclick="checkPassword()">Проверить пароль</button>
+                
+                <div id="passwordResult" class="result">
+                    Введите пароль
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Код:</strong><br>
+                // Проверка пароля<br>
+                var correctPassword = "student2024";<br>
+                if (enteredPassword === correctPassword) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;alert("Пароль верен!");<br>
+                } else {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;alert("Пароль неверен!");<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 1 выполнено — if, else, сравнение</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Правильный пароль
+        var correctPassword = "student2024";
+        
+        // Функция поиска максимума (без проверки на равенство)
+        function findMax() {
+            var x = parseFloat(document.getElementById('numX').value);
+            var y = parseFloat(document.getElementById('numY').value);
+            
+            if (isNaN(x) || isNaN(y)) {
+                document.getElementById('maxResult').innerHTML = '❌ Пожалуйста, введите оба числа!';
+                return;
+            }
+            
+            if (x < y) {
+                document.getElementById('maxResult').innerHTML = '✅ Максимальное число: <strong>' + y + '</strong> (Y)';
+            } else {
+                document.getElementById('maxResult').innerHTML = '✅ Максимальное число: <strong>' + x + '</strong> (X)';
+            }
+        }
+        
+        // Функция поиска максимума с проверкой на равенство
+        function findMaxWithEqual() {
+            var x = parseFloat(document.getElementById('numX').value);
+            var y = parseFloat(document.getElementById('numY').value);
+            
+            if (isNaN(x) || isNaN(y)) {
+                document.getElementById('maxResult').innerHTML = '❌ Пожалуйста, введите оба числа!';
+                return;
+            }
+            
+            if (x === y) {
+                document.getElementById('maxResult').innerHTML = '🔄 Введённые числа равны! X = Y = <strong>' + x + '</strong>';
+            } else if (x < y) {
+                document.getElementById('maxResult').innerHTML = '✅ Максимальное число: <strong>' + y + '</strong> (Y)';
+            } else {
+                document.getElementById('maxResult').innerHTML = '✅ Максимальное число: <strong>' + x + '</strong> (X)';
+            }
+        }
+        
+        // Функция проверки пароля
+        function checkPassword() {
+            var enteredPassword = document.getElementById('passwordInput').value;
+            
+            if (enteredPassword === correctPassword) {
+                document.getElementById('passwordResult').innerHTML = '✅ <strong>Пароль верен!</strong> Добро пожаловать!';
+                document.getElementById('passwordResult').style.borderLeftColor = '#10b981';
+            } else if (enteredPassword === '') {
+                document.getElementById('passwordResult').innerHTML = '⚠️ Введите пароль!';
+                document.getElementById('passwordResult').style.borderLeftColor = '#fbbf24';
+            } else {
+                document.getElementById('passwordResult').innerHTML = '❌ <strong>Пароль неверен!</strong> Попробуйте ещё раз.';
+                document.getElementById('passwordResult').style.borderLeftColor = '#ef4444';
+            }
+        }
+        
+        // Проверка при нажатии Enter в поле пароля
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>

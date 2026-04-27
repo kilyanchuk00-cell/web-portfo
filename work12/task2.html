@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 — Число максимумов</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .numbers-grid {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .number-input {
+            width: 80px;
+            padding: 15px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        
+        .result-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 2em;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📊 Задание 2</h1>
+            <p class="subtitle">Количество максимальных элементов в последовательности</p>
+        </header>
+        
+        <div class="work-box">
+            <p style="color: #cbd5e1; text-align: center; margin-bottom: 20px;">
+                Введите 5 чисел. Программа найдёт максимум и посчитает, сколько раз он встречается.
+            </p>
+            
+            <div class="numbers-grid">
+                <input type="number" class="number-input" id="n1" value="5" placeholder="1">
+                <input type="number" class="number-input" id="n2" value="8" placeholder="2">
+                <input type="number" class="number-input" id="n3" value="8" placeholder="3">
+                <input type="number" class="number-input" id="n4" value="3" placeholder="4">
+                <input type="number" class="number-input" id="n5" value="8" placeholder="5">
+            </div>
+            
+            <button class="btn" onclick="countMax()">Посчитать</button>
+            
+            <div class="result-box">
+                <h3 style="color: #a78bfa; margin-bottom: 15px;">📈 Результат</h3>
+                <p style="color: #cbd5e1;">Максимальное значение: <span id="maxValue" style="color: #fbbf24; font-weight: bold;">—</span></p>
+                <p style="color: #cbd5e1;">Встречается раз: <span class="result-value" id="maxCount">—</span></p>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Алгоритм:</strong><br>
+                // Находим максимум<br>
+                var max = Math.max(n1, n2, n3, n4, n5);<br>
+                <br>
+                // Считаем количество<br>
+                var count = 0;<br>
+                if (n1 === max) count++;<br>
+                if (n2 === max) count++;<br>
+                // ... и так далее
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 2 выполнено — подсчёт максимальных элементов</p>
+        </footer>
+    </div>
+    
+    <script>
+        function countMax() {
+            var n1 = parseFloat(document.getElementById('n1').value) || 0;
+            var n2 = parseFloat(document.getElementById('n2').value) || 0;
+            var n3 = parseFloat(document.getElementById('n3').value) || 0;
+            var n4 = parseFloat(document.getElementById('n4').value) || 0;
+            var n5 = parseFloat(document.getElementById('n5').value) || 0;
+            
+            var numbers = [n1, n2, n3, n4, n5];
+            var max = Math.max.apply(null, numbers);
+            
+            var count = 0;
+            for (var i = 0; i < numbers.length; i++) {
+                if (numbers[i] === max) count++;
+            }
+            
+            document.getElementById('maxValue').textContent = max;
+            document.getElementById('maxCount').textContent = count;
+        }
+        
+        window.onload = function() {
+            countMax();
+        };
+    </script>
+</body>
+</html>

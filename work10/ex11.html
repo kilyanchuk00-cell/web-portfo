@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3 — Редирект с задержкой</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .countdown {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 5em;
+            font-weight: bold;
+            color: #fbbf24;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            width: 100%;
+            transition: width 1s linear;
+            border-radius: 4px;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>⏱️ Задание 3</h1>
+            <p class="subtitle">Редирект с задержкой 5 секунд</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="countdown">
+                <p style="color: #cbd5e1; font-size: 1.2em;">Вы будете перенаправлены на главную страницу через:</p>
+                <div class="countdown-number" id="timer">5</div>
+                <p style="color: #64748b;">секунд</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button class="btn" onclick="startRedirect()">🔄 Начать редирект заново</button>
+                <button class="btn-secondary" onclick="cancelRedirect()">❌ Отменить</button>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Код редиректа:</strong><br>
+                setTimeout(function() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;window.location.href = "../index.html";<br>
+                }, 5000);
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 3 выполнено — setTimeout, редирект</p>
+        </footer>
+    </div>
+    
+    <script>
+        var redirectTimer;
+        var countdownInterval;
+        var secondsLeft = 5;
+        
+        function startRedirect() {
+            // Отменяем предыдущие таймеры
+            cancelRedirect();
+            
+            secondsLeft = 5;
+            updateDisplay();
+            
+            // Запускаем обратный отсчёт
+            countdownInterval = setInterval(function() {
+                secondsLeft--;
+                updateDisplay();
+                
+                if (secondsLeft <= 0) {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+            
+            // Устанавливаем редирект
+            redirectTimer = setTimeout(function() {
+                window.location.href = "../index.html";
+            }, 5000);
+        }
+        
+        function updateDisplay() {
+            document.getElementById('timer').textContent = secondsLeft;
+            var percent = (secondsLeft / 5) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+        
+        function cancelRedirect() {
+            clearTimeout(redirectTimer);
+            clearInterval(countdownInterval);
+            secondsLeft = 5;
+            updateDisplay();
+            document.getElementById('timer').textContent = '5';
+            document.getElementById('progressFill').style.width = '100%';
+        }
+        
+        // Запускаем автоматически при загрузке
+        window.onload = function() {
+            startRedirect();
+        };
+    </script>
+</body>
+</html>

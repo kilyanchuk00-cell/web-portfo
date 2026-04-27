@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4 — Ссылки и события</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .links-section {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .demo-link {
+            color: #60a5fa;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: inline-block;
+            margin: 10px 0;
+            transition: color 0.3s;
+        }
+        
+        .demo-link:hover {
+            color: #a78bfa;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body id="bodyElement">
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔗 Задание 4</h1>
+            <p class="subtitle">Ссылки: confirm и изменение фона</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="links-section">
+                <h3 style="color: #a78bfa; margin-bottom: 20px;">📎 Ссылка 1 — PDF файл</h3>
+                <span class="demo-link" onclick="handlePdfDownload()">
+                    📄 Скачать руководство (PDF)
+                </span>
+                <p style="color: #94a3b8; margin-top: 10px;">
+                    При нажатии появится предупреждение о необходимости Acrobat Reader.
+                </p>
+            </div>
+            
+            <div class="links-section">
+                <h3 style="color: #a78bfa; margin-bottom: 20px;">🎨 Ссылка 2 — Изменение фона</h3>
+                <span class="demo-link" 
+                      onmouseover="changeBackgroundColor('#ef4444')" 
+                      onmouseout="changeBackgroundColor('#1e1b4b')">
+                    🖌️ Наведи на меня — фон станет красным
+                </span>
+                <p style="color: #94a3b8; margin-top: 10px;">
+                    При наведении мыши цвет фона страницы меняется на красный.
+                </p>
+            </div>
+            
+            <button class="btn-secondary" onclick="resetBackground()">🔄 Сбросить фон</button>
+            
+            <div class="code-hint">
+                <strong>📝 Код:</strong><br>
+                // Подтверждение загрузки PDF<br>
+                if (confirm("Для загрузки требуется Acrobat Reader. Продолжить?")) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;window.open('sample.pdf');<br>
+                }<br>
+                <br>
+                // Изменение фона при наведении<br>
+                onmouseover="document.bgColor='#ef4444'"<br>
+                onmouseout="document.bgColor='#1e1b4b'"
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 4 выполнено — confirm, onmouseover/onmouseout</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Устанавливаем начальный цвет фона
+        document.body.style.backgroundColor = '#1e1b4b';
+        
+        function handlePdfDownload() {
+            var userConfirmed = confirm("⚠️ Для загрузки документа требуется программа Acrobat Reader.\n\nПродолжить загрузку?");
+            
+            if (userConfirmed) {
+                // Создаём текстовый файл вместо PDF для демонстрации
+                alert("📄 Загрузка началась! (демо-режим)");
+                // В реальности: window.location.href = "document.pdf";
+            } else {
+                alert("❌ Загрузка отменена.");
+            }
+        }
+        
+        function changeBackgroundColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+        
+        function resetBackground() {
+            document.body.style.backgroundColor = '#1e1b4b';
+        }
+    </script>
+</body>
+</html>

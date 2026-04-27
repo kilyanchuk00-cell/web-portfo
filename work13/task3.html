@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3 — Эффект приближения</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .zoom-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            border: 3px solid rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            object-fit: cover;
+        }
+        
+        .size-info {
+            text-align: center;
+            color: #a78bfa;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔍 Задание 3</h1>
+            <p class="subtitle">Картинка с эффектом приближения</p>
+        </header>
+        
+        <div class="work-box">
+            <p style="color: #cbd5e1; text-align: center; margin-bottom: 20px;">
+                Наведите курсор на изображение — оно увеличится.<br>
+                Отведите курсор — изображение вернётся к исходному размеру.
+            </p>
+            
+            <div class="image-container">
+                <img src="https://autobezzabot.ru/wp-content/uploads/2020/03/davidych-i-ego-evropejskie-priklyucheniya-na-rolls-royce-vo-vremya-koronavirusa-009.jpg" 
+                     class="zoom-image" 
+                     id="zoomImg"
+                     onmouseover="enlarge()" 
+                     onmouseout="reset()"
+                     alt="Изображение с эффектом приближения">
+            </div>
+            
+            <div class="size-info" id="sizeInfo">
+                Текущий размер: 200 x 200 px
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="enlarge()">🔍 Увеличить</button>
+                <button class="btn-secondary" onclick="reset()">↺ Сбросить</button>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Код эффекта:</strong><br>
+                function enlarge() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;img.style.width = '300px';<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;img.style.height = '300px';<br>
+                }<br>
+                <br>
+                function reset() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;img.style.width = '200px';<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;img.style.height = '200px';<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 3 выполнено — эффект приближения</p>
+        </footer>
+    </div>
+    
+    <script>
+        var originalWidth = 200;
+        var originalHeight = 200;
+        var enlargedWidth = 300;
+        var enlargedHeight = 300;
+        
+        function enlarge() {
+            var img = document.getElementById('zoomImg');
+            img.style.width = enlargedWidth + 'px';
+            img.style.height = enlargedHeight + 'px';
+            document.getElementById('sizeInfo').textContent = 
+                'Текущий размер: ' + enlargedWidth + ' x ' + enlargedHeight + ' px (увеличено)';
+        }
+        
+        function reset() {
+            var img = document.getElementById('zoomImg');
+            img.style.width = originalWidth + 'px';
+            img.style.height = originalHeight + 'px';
+            document.getElementById('sizeInfo').textContent = 
+                'Текущий размер: ' + originalWidth + ' x ' + originalHeight + ' px (исходный)';
+        }
+    </script>
+</body>
+</html>

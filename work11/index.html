@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №11 — Функции и события</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tasks-list {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-num {
+            font-weight: 600;
+            color: #a78bfa;
+            min-width: 150px;
+            font-size: 1.1em;
+        }
+        
+        .task-item span:nth-child(2) {
+            color: #cbd5e1;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную</a>
+    
+    <div class="container">
+        <header>
+            <h1>⚡ Функции и события</h1>
+            <p class="subtitle">Практическая работа №11 — JavaScript</p>
+        </header>
+        
+        <div class="tasks-list">
+            <div class="task-item">
+                <span class="task-num">Задание 1</span>
+                <span>Проверка примеров из лабораторной работы</span>
+                <a href="task1.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 2</span>
+                <span>Площадь треугольника (событие Focus)</span>
+                <a href="task2.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 3</span>
+                <span>Расстояние до точки (событие Select)</span>
+                <a href="task3.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 4</span>
+                <span>Обмен значений переменных (событие Blur)</span>
+                <a href="task4.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Практическая работа №11 — функции, обработка событий Focus, Select, Blur</p>
+        </footer>
+    </div>
+</body>
+</html>

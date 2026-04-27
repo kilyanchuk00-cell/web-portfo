@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1 — Примеры</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .demo-section {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .demo-section h3 {
+            color: #a78bfa;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: inline-block;
+            width: 100px;
+        }
+        
+        .input-group input {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1em;
+            width: 150px;
+        }
+        
+        .result {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            color: #e2e8f0;
+            font-size: 1.2em;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔬 Задание 1</h1>
+            <p class="subtitle">Проверка примеров из лабораторной работы</p>
+        </header>
+        
+        <div class="work-box">
+            <!-- Пример 1: Площадь треугольника -->
+            <div class="demo-section">
+                <h3>📐 Пример 1. Площадь прямоугольного треугольника</h3>
+                <p style="color: #cbd5e1; margin-bottom: 20px;">Формула: S = (a * h) / 2</p>
+                
+                <div class="input-group">
+                    <label>Основание:</label>
+                    <input type="text" id="base" name="st1" size="5" value="5">
+                </div>
+                <div class="input-group">
+                    <label>Высота:</label>
+                    <input type="text" id="height" name="st2" size="5" value="4">
+                </div>
+                
+                <button class="btn" onclick="calculateTriangleArea()">Вычислить площадь</button>
+                
+                <div class="result" id="triangleResult">
+                    Введите значения и нажмите кнопку
+                </div>
+                
+                <div class="code-hint">
+                    <strong>📝 Обработчик:</strong> onclick="calculateTriangleArea()"
+                </div>
+            </div>
+            
+            <!-- Пример 2: Площадь квадрата (событие Change) -->
+            <div class="demo-section">
+                <h3>⬛ Пример 2. Площадь квадрата (событие Change)</h3>
+                <p style="color: #cbd5e1; margin-bottom: 20px;">Формула: S = a²</p>
+                
+                <div class="input-group">
+                    <label>Сторона:</label>
+                    <input type="text" id="squareSide" size="7" value="3" onchange="calculateSquareArea()">
+                </div>
+                <div class="input-group">
+                    <label>Площадь:</label>
+                    <input type="text" id="squareArea" size="7" readonly>
+                </div>
+                
+                <button class="btn-secondary" onclick="resetSquare()">Обновить</button>
+                
+                <div class="code-hint">
+                    <strong>📝 Обработчик:</strong> onchange="calculateSquareArea()"
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 1 выполнено — примеры onClick и onChange</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Пример 1: Площадь треугольника
+        function calculateTriangleArea() {
+            var base = parseFloat(document.getElementById('base').value);
+            var height = parseFloat(document.getElementById('height').value);
+            
+            if (isNaN(base) || isNaN(height)) {
+                document.getElementById('triangleResult').innerHTML = '❌ Введите числовые значения!';
+                return;
+            }
+            
+            var area = (base * height) / 2;
+            document.getElementById('triangleResult').innerHTML = 
+                '✅ Площадь треугольника = <strong>' + area + '</strong> (основание: ' + base + ', высота: ' + height + ')';
+        }
+        
+        // Пример 2: Площадь квадрата (событие Change)
+        function calculateSquareArea() {
+            var side = parseFloat(document.getElementById('squareSide').value);
+            
+            if (isNaN(side)) {
+                document.getElementById('squareArea').value = 'Ошибка!';
+                return;
+            }
+            
+            var area = side * side;
+            document.getElementById('squareArea').value = area;
+        }
+        
+        function resetSquare() {
+            document.getElementById('squareSide').value = '';
+            document.getElementById('squareArea').value = '';
+        }
+        
+        // Вычисляем при загрузке
+        window.onload = function() {
+            calculateSquareArea();
+        };
+    </script>
+</body>
+</html>

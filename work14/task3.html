@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3 — Тест</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .test-container {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .test-table th {
+            color: #a78bfa;
+            padding: 15px;
+            font-size: 1.2em;
+            text-align: center;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .test-table td {
+            padding: 20px;
+            text-align: center;
+            vertical-align: top;
+        }
+        
+        .test-table select {
+            width: 250px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        
+        .test-table select option {
+            background: #1e1b4b;
+            padding: 10px;
+        }
+        
+        .result-panel {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .score-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .score-value {
+            font-size: 3em;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🏛️ Задание 3</h1>
+            <p class="subtitle">Тест "Города и памятники" (списки select)</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="test-container">
+                <table class="test-table">
+                    <tr>
+                        <th>🏺 Памятник / достопримечательность</th>
+                        <th>📍 Находится в городе</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="monument1" size="1">
+                                <option value="">-- Выберите памятник --</option>
+                                <option value="mad">Музей Прадо</option>
+                                <option value="ber">Рейхстаг</option>
+                                <option value="mil">Ла Скала</option>
+                                <option value="ier">Стена Плача</option>
+                                <option value="mek">Кааба</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="city1" size="1" onchange="checkAnswer(1)">
+                                <option value="">-- Выберите город --</option>
+                                <option value="mad">Мадрид</option>
+                                <option value="ber">Берлин</option>
+                                <option value="mil">Милан</option>
+                                <option value="ier">Иерусалим</option>
+                                <option value="mek">Мекка</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="monument2" size="1">
+                                <option value="">-- Выберите памятник --</option>
+                                <option value="spb">Медный всадник</option>
+                                <option value="mos">Третьяковская галерея</option>
+                                <option value="par">Триумфальная арка</option>
+                                <option value="new">Статуя Свободы</option>
+                                <option value="lon">Тауэр</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="city2" size="1" onchange="checkAnswer(2)">
+                                <option value="">-- Выберите город --</option>
+                                <option value="spb">Санкт-Петербург</option>
+                                <option value="mos">Москва</option>
+                                <option value="par">Париж</option>
+                                <option value="new">Нью-Йорк</option>
+                                <option value="lon">Лондон</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                
+                <div class="result-panel">
+                    <div class="score-box">
+                        <p style="color: #cbd5e1; margin-bottom: 10px;">Правильных ответов:</p>
+                        <div class="score-value" id="score">0</div>
+                        <p style="color: #94a3b8;">из 2</p>
+                    </div>
+                    <br>
+                    <button class="btn" onclick="resetTest()">🔄 Сбросить тест</button>
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Логика проверки:</strong><br>
+                var monument = document.getElementById('monument1').value;<br>
+                var city = document.getElementById('city1').value;<br>
+                if (monument === city && monument !== '') {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;score++;<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 3 выполнено — списки select</p>
+        </footer>
+    </div>
+    
+    <script>
+        var answers = [false, false];
+        
+        function checkAnswer(n) {
+            var monument = document.getElementById('monument' + n).value;
+            var city = document.getElementById('city' + n).value;
+            
+            if (monument === city && monument !== '') {
+                answers[n-1] = true;
+            } else {
+                answers[n-1] = false;
+            }
+            
+            updateScore();
+        }
+        
+        function updateScore() {
+            var score = 0;
+            for (var i = 0; i < answers.length; i++) {
+                if (answers[i]) score++;
+            }
+            document.getElementById('score').textContent = score;
+        }
+        
+        function resetTest() {
+            document.getElementById('monument1').value = '';
+            document.getElementById('city1').value = '';
+            document.getElementById('monument2').value = '';
+            document.getElementById('city2').value = '';
+            answers = [false, false];
+            updateScore();
+        }
+    </script>
+</body>
+</html>

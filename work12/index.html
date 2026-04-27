@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №12 — Ветвления</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tasks-list {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-num {
+            font-weight: 600;
+            color: #a78bfa;
+            min-width: 150px;
+            font-size: 1.1em;
+        }
+        
+        .task-item span:nth-child(2) {
+            color: #cbd5e1;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔀 Ветвления</h1>
+            <p class="subtitle">Практическая работа №12 — Условные операторы</p>
+        </header>
+        
+        <div class="tasks-list">
+            <div class="task-item">
+                <span class="task-num">Задание 1</span>
+                <span>Проверка примера — максимум из трёх чисел</span>
+                <a href="task1.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 2</span>
+                <span>Число максимальных элементов в последовательности</span>
+                <a href="task2.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 3</span>
+                <span>Можно ли построить треугольник?</span>
+                <a href="task3.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+            <div class="task-item">
+                <span class="task-num">Задание 4</span>
+                <span>Четверть координатной плоскости</span>
+                <a href="task4.html" class="btn" style="margin-left: auto;">Открыть</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Практическая работа №12 — условные операторы if-else</p>
+        </footer>
+    </div>
+</body>
+</html>

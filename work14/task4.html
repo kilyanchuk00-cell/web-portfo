@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4 — Стоимость покупки</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .shop-container {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .product-table th {
+            color: #a78bfa;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .product-table td {
+            padding: 15px;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+        
+        .product-table input {
+            width: 80px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            text-align: center;
+        }
+        
+        .total-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .total-label {
+            color: #cbd5e1;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .total-value {
+            font-size: 2.5em;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🛒 Задание 4</h1>
+            <p class="subtitle">Расчёт стоимости покупки</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="shop-container">
+                <table class="product-table">
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена за ед.</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                    </tr>
+                    <tr>
+                        <td>🍎 Яблоки</td>
+                        <td>120 ₽/кг</td>
+                        <td><input type="number" id="qty1" value="0" min="0" oninput="calculateTotal()"></td>
+                        <td><span id="sum1">0</span> ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🥛 Молоко</td>
+                        <td>85 ₽/л</td>
+                        <td><input type="number" id="qty2" value="0" min="0" oninput="calculateTotal()"></td>
+                        <td><span id="sum2">0</span> ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🍞 Хлеб</td>
+                        <td>45 ₽/шт</td>
+                        <td><input type="number" id="qty3" value="0" min="0" oninput="calculateTotal()"></td>
+                        <td><span id="sum3">0</span> ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🧀 Сыр</td>
+                        <td>450 ₽/кг</td>
+                        <td><input type="number" id="qty4" value="0" min="0" oninput="calculateTotal()"></td>
+                        <td><span id="sum4">0</span> ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🍪 Печенье</td>
+                        <td>150 ₽/уп</td>
+                        <td><input type="number" id="qty5" value="0" min="0" oninput="calculateTotal()"></td>
+                        <td><span id="sum5">0</span> ₽</td>
+                    </tr>
+                </table>
+                
+                <div class="total-box">
+                    <div class="total-label">💰 Общая стоимость:</div>
+                    <div class="total-value" id="totalSum">0 ₽</div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="calculateTotal()">🔄 Пересчитать</button>
+                    <button class="btn-secondary" onclick="resetQuantities()">🗑️ Сбросить</button>
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Расчёт стоимости:</strong><br>
+                var prices = [120, 85, 45, 450, 150];<br>
+                for (var i = 0; i < 5; i++) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var qty = document.getElementById('qty' + (i+1)).value;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var sum = prices[i] * qty;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;total += sum;<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 4 выполнено — расчёт стоимости покупки</p>
+        </footer>
+    </div>
+    
+    <script>
+        var prices = [120, 85, 45, 450, 150];
+        
+        function calculateTotal() {
+            var total = 0;
+            
+            for (var i = 1; i <= 5; i++) {
+                var qty = parseInt(document.getElementById('qty' + i).value) || 0;
+                var sum = prices[i-1] * qty;
+                document.getElementById('sum' + i).textContent = sum;
+                total += sum;
+            }
+            
+            document.getElementById('totalSum').textContent = total + ' ₽';
+        }
+        
+        function resetQuantities() {
+            for (var i = 1; i <= 5; i++) {
+                document.getElementById('qty' + i).value = 0;
+            }
+            calculateTotal();
+        }
+        
+        window.onload = function() {
+            calculateTotal();
+        };
+    </script>
+</body>
+</html>

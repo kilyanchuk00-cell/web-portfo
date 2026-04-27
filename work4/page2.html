@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №4 — Страница 2 (CSS для текста)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Внутренние стили для демонстрации свойств текста */
+        .text-demo {
+            margin: 20px 0;
+        }
+        
+        .demo-item {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px dashed rgba(139, 92, 246, 0.3);
+        }
+        
+        .demo-label {
+            color: #a78bfa;
+            font-family: monospace;
+            margin-bottom: 5px;
+        }
+        
+        .font-family-serif {
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .font-family-mono {
+            font-family: 'Courier New', monospace;
+        }
+        
+        .text-large {
+            font-size: 1.5em;
+        }
+        
+        .text-small {
+            font-size: 0.8em;
+        }
+        
+        .text-bold {
+            font-weight: bold;
+        }
+        
+        .text-italic {
+            font-style: italic;
+        }
+        
+        .text-underline {
+            text-decoration: underline;
+        }
+        
+        .text-line-through {
+            text-decoration: line-through;
+        }
+        
+        .text-upper {
+            text-transform: uppercase;
+        }
+        
+        .text-lower {
+            text-transform: lowercase;
+        }
+        
+        .text-capitalize {
+            text-transform: capitalize;
+        }
+        
+        .text-red {
+            color: #ef4444;
+        }
+        
+        .text-green {
+            color: #10b981;
+        }
+        
+        .text-blue {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную сайта</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔤 Страница 2</h1>
+            <p>CSS-свойства для оформления текста</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="page2.html" class="active">Страница 2</a>
+            <a href="page3.html">Страница 3</a>
+            <a href="page4.html">Страница 4</a>
+            <a href="page5.html">Страница 5</a>
+        </div>
+        
+        <div class="content">
+            <h2>📝 font-family, font-size, font-weight, color, text-decoration</h2>
+            
+            <div class="text-demo">
+                <div class="demo-item">
+                    <div class="demo-label">font-family: Arial, sans-serif (по умолчанию)</div>
+                    <p>Обычный текст с шрифтом без засечек.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-family: 'Times New Roman', serif</div>
+                    <p class="font-family-serif">Текст с шрифтом с засечками.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-family: 'Courier New', monospace</div>
+                    <p class="font-family-mono">Моноширинный шрифт для кода.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-size: 1.5em (крупный)</div>
+                    <p class="text-large">Крупный текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-size: 0.8em (мелкий)</div>
+                    <p class="text-small">Мелкий текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-weight: bold</div>
+                    <p class="text-bold">Жирный текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">font-style: italic</div>
+                    <p class="text-italic">Курсивный текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">text-decoration: underline</div>
+                    <p class="text-underline">Подчёркнутый текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">text-decoration: line-through</div>
+                    <p class="text-line-through">Зачёркнутый текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">text-transform: uppercase</div>
+                    <p class="text-upper">этот текст будет заглавными буквами.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">text-transform: lowercase</div>
+                    <p class="text-lower">ЭТОТ ТЕКСТ БУДЕТ СТРОЧНЫМИ.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">text-transform: capitalize</div>
+                    <p class="text-capitalize">каждое слово с большой буквы.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">color: #ef4444 (красный)</div>
+                    <p class="text-red">Красный текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">color: #10b981 (зелёный)</div>
+                    <p class="text-green">Зелёный текст.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <div class="demo-label">color: #3b82f6 (синий)</div>
+                    <p class="text-blue">Синий текст.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 — Практическая работа №4 | <a href="index.html">← Главная</a> | <a href="page3.html">Страница 3 →</a></p>
+        </div>
+    </div>
+</body>
+</html>

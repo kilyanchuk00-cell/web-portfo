@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 — Площадь треугольника (Focus)</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: inline-block;
+            width: 80px;
+            font-size: 1.1em;
+        }
+        
+        .input-group input {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.1em;
+            width: 150px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+            background: rgba(30, 27, 75, 0.8);
+        }
+        
+        .result-box {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .result-box h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+        
+        .result-value {
+            font-size: 2em;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .coordinates {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .point-input {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .point-input h4 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🔺 Задание 2</h1>
+            <p class="subtitle">Площадь треугольника по координатам (событие Focus)</p>
+        </header>
+        
+        <div class="work-box">
+            <p style="color: #cbd5e1; margin-bottom: 30px; text-align: center; font-size: 1.1em;">
+                Введите координаты трёх вершин треугольника.<br>
+                <strong>При фокусе на любое поле — площадь пересчитывается автоматически!</strong>
+            </p>
+            
+            <div class="coordinates">
+                <div class="point-input">
+                    <h4>Точка A</h4>
+                    <div class="input-group">
+                        <label>X₁:</label>
+                        <input type="text" id="x1" value="0" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                    <div class="input-group">
+                        <label>Y₁:</label>
+                        <input type="text" id="y1" value="0" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                </div>
+                
+                <div class="point-input">
+                    <h4>Точка B</h4>
+                    <div class="input-group">
+                        <label>X₂:</label>
+                        <input type="text" id="x2" value="4" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                    <div class="input-group">
+                        <label>Y₂:</label>
+                        <input type="text" id="y2" value="0" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                </div>
+                
+                <div class="point-input">
+                    <h4>Точка C</h4>
+                    <div class="input-group">
+                        <label>X₃:</label>
+                        <input type="text" id="x3" value="2" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                    <div class="input-group">
+                        <label>Y₃:</label>
+                        <input type="text" id="y3" value="3" onfocus="calculateTriangleAreaByCoords()">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-box">
+                <h3>📐 Площадь треугольника</h3>
+                <div class="result-value" id="triangleAreaResult">6.00</div>
+                <p style="color: #94a3b8; margin-top: 10px;">Формула: S = ½ |x₁(y₂-y₃) + x₂(y₃-y₁) + x₃(y₁-y₂)|</p>
+            </div>
+            
+            <button class="btn" onclick="calculateTriangleAreaByCoords()">🔄 Пересчитать</button>
+            
+            <div class="code-hint">
+                <strong>📝 Обработчик:</strong> onfocus="calculateTriangleAreaByCoords()"<br>
+                <strong>📝 Формула площади:</strong> S = 0.5 * |x1*(y2-y3) + x2*(y3-y1) + x3*(y1-y2)|
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 2 выполнено — событие Focus</p>
+        </footer>
+    </div>
+    
+    <script>
+        function calculateTriangleAreaByCoords() {
+            var x1 = parseFloat(document.getElementById('x1').value) || 0;
+            var y1 = parseFloat(document.getElementById('y1').value) || 0;
+            var x2 = parseFloat(document.getElementById('x2').value) || 0;
+            var y2 = parseFloat(document.getElementById('y2').value) || 0;
+            var x3 = parseFloat(document.getElementById('x3').value) || 0;
+            var y3 = parseFloat(document.getElementById('y3').value) || 0;
+            
+            var area = 0.5 * Math.abs(x1*(y2-y3) + x2*(y3-y1) + x3*(y1-y2));
+            
+            document.getElementById('triangleAreaResult').textContent = area.toFixed(4);
+        }
+        
+        // Вычисляем при загрузке
+        window.onload = function() {
+            calculateTriangleAreaByCoords();
+        };
+    </script>
+</body>
+</html>

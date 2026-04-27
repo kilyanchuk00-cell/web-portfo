@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3 — Таблица степеней</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .table-container {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .power-table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .power-table th {
+            background: rgba(139, 92, 246, 0.4);
+            color: #e2e8f0;
+            padding: 15px;
+            font-size: 1.2em;
+        }
+        
+        .power-table td {
+            padding: 12px 20px;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            text-align: center;
+        }
+        
+        .power-table tr:hover td {
+            background: rgba(139, 92, 246, 0.1);
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>2️⃣ Задание 3</h1>
+            <p class="subtitle">Таблица степеней двойки (Math.pow)</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="table-container">
+                <div id="tableOutput">
+                    <!-- Таблица будет создана через JavaScript -->
+                </div>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Код:</strong><br>
+                document.write('&lt;table&gt;');<br>
+                document.write('&lt;tr&gt;&lt;th&gt;Степень&lt;/th&gt;&lt;th&gt;Результат&lt;/th&gt;&lt;/tr&gt;');<br>
+                for (var i = 0; i &lt;= 5; i++) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;document.write('&lt;tr&gt;&lt;td&gt;2&lt;sup&gt;' + i + '&lt;/sup&gt;&lt;/td&gt;');<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;document.write('&lt;td&gt;' + Math.pow(2, i) + '&lt;/td&gt;&lt;/tr&gt;');<br>
+                }<br>
+                document.write('&lt;/table&gt;');
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 3 выполнено — цикл for, Math.pow, document.write</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Создаём таблицу через document.write
+        document.write('<table class="power-table">');
+        document.write('<tr><th>Степень</th><th>Результат</th></tr>');
+        
+        for (var i = 0; i <= 5; i++) {
+            document.write('<tr>');
+            document.write('<td>2<sup>' + i + '</sup></td>');
+            document.write('<td><strong>' + Math.pow(2, i) + '</strong></td>');
+            document.write('</tr>');
+        }
+        
+        document.write('</table>');
+        
+        // Перемещаем таблицу в контейнер
+        window.onload = function() {
+            var table = document.querySelector('.power-table');
+            var container = document.getElementById('tableOutput');
+            if (table && container && table.parentNode !== container) {
+                container.appendChild(table);
+            }
+        };
+    </script>
+</body>
+</html>

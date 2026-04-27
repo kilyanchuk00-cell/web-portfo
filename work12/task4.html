@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4 — Четверть координат</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .coordinate-plane {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .plane-svg {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 10px;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            color: #cbd5e1;
+            display: inline-block;
+            width: 50px;
+            font-size: 1.1em;
+        }
+        
+        .input-group input {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font-size: 1.1em;
+            width: 150px;
+        }
+        
+        .result-box {
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .quarter-I { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; }
+        .quarter-II { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; }
+        .quarter-III { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; }
+        .quarter-IV { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; }
+        .quarter-axis { background: rgba(139, 92, 246, 0.2); border: 1px solid #8b5cf6; }
+        .quarter-origin { background: rgba(168, 85, 247, 0.3); border: 1px solid #a78bfa; }
+        
+        .result-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        
+        .coordinates-input {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📍 Задание 4</h1>
+            <p class="subtitle">Определение четверти координатной плоскости</p>
+        </header>
+        
+        <div class="work-box">
+            <p style="color: #cbd5e1; text-align: center; margin-bottom: 20px;">
+                Введите координаты точки (X, Y). Программа определит, какой четверти принадлежит точка.
+            </p>
+            
+            <div class="coordinate-plane">
+                <svg width="280" height="280" viewBox="-140 -140 280 280" class="plane-svg">
+                    <!-- Оси -->
+                    <line x1="-130" y1="0" x2="130" y2="0" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="0" y1="-130" x2="0" y2="130" stroke="#64748b" stroke-width="1.5"/>
+                    
+                    <!-- Стрелки -->
+                    <polygon points="130,0 120,-5 120,5" fill="#64748b"/>
+                    <polygon points="0,-130 -5,-120 5,-120" fill="#64748b"/>
+                    
+                    <!-- Подписи четвертей -->
+                    <text x="50" y="-30" fill="#10b981" font-size="16" font-weight="bold">I</text>
+                    <text x="-70" y="-30" fill="#3b82f6" font-size="16" font-weight="bold">II</text>
+                    <text x="-70" y="50" fill="#f59e0b" font-size="16" font-weight="bold">III</text>
+                    <text x="50" y="50" fill="#ef4444" font-size="16" font-weight="bold">IV</text>
+                    
+                    <!-- Точка -->
+                    <circle id="pointCircle" cx="60" cy="-40" r="5" fill="#fbbf24"/>
+                    <text id="pointLabel" x="65" y="-45" fill="#fbbf24" font-size="12">(3, 4)</text>
+                </svg>
+            </div>
+            
+            <div class="coordinates-input">
+                <div class="input-group">
+                    <label>X:</label>
+                    <input type="number" id="coordX" value="3" oninput="updateQuarter()">
+                </div>
+                <div class="input-group">
+                    <label>Y:</label>
+                    <input type="number" id="coordY" value="4" oninput="updateQuarter()">
+                </div>
+            </div>
+            
+            <button class="btn" onclick="updateQuarter()">Определить четверть</button>
+            
+            <div id="quarterResult" class="result-box quarter-I">
+                <div class="result-value" id="quarterText">I четверть</div>
+                <p id="quarterDescription" style="color: #cbd5e1; margin-top: 10px;">X > 0, Y > 0</p>
+            </div>
+            
+            <div class="code-hint">
+                <strong>📝 Определение четверти:</strong><br>
+                if (x > 0 && y > 0) quarter = "I четверть";<br>
+                else if (x < 0 && y > 0) quarter = "II четверть";<br>
+                else if (x < 0 && y < 0) quarter = "III четверть";<br>
+                else if (x > 0 && y < 0) quarter = "IV четверть";<br>
+                else if (x === 0 && y === 0) quarter = "Начало координат";<br>
+                else quarter = "На оси координат";
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 4 выполнено — определение четверти</p>
+        </footer>
+    </div>
+    
+    <script>
+        function updateQuarter() {
+            var x = parseFloat(document.getElementById('coordX').value) || 0;
+            var y = parseFloat(document.getElementById('coordY').value) || 0;
+            
+            var resultBox = document.getElementById('quarterResult');
+            var quarterText = document.getElementById('quarterText');
+            var quarterDesc = document.getElementById('quarterDescription');
+            
+            var quarter;
+            var desc;
+            var className;
+            
+            if (x > 0 && y > 0) {
+                quarter = 'I четверть';
+                desc = 'X > 0, Y > 0 — обе координаты положительные';
+                className = 'quarter-I';
+            } else if (x < 0 && y > 0) {
+                quarter = 'II четверть';
+                desc = 'X < 0, Y > 0 — X отрицательный, Y положительный';
+                className = 'quarter-II';
+            } else if (x < 0 && y < 0) {
+                quarter = 'III четверть';
+                desc = 'X < 0, Y < 0 — обе координаты отрицательные';
+                className = 'quarter-III';
+            } else if (x > 0 && y < 0) {
+                quarter = 'IV четверть';
+                desc = 'X > 0, Y < 0 — X положительный, Y отрицательный';
+                className = 'quarter-IV';
+            } else if (x === 0 && y === 0) {
+                quarter = 'Начало координат';
+                desc = 'X = 0, Y = 0 — точка в начале координат';
+                className = 'quarter-origin';
+            } else {
+                quarter = 'На оси координат';
+                desc = (x === 0 ? 'X = 0' : 'Y = 0') + ' — точка лежит на координатной оси';
+                className = 'quarter-axis';
+            }
+            
+            resultBox.className = 'result-box ' + className;
+            quarterText.textContent = quarter;
+            quarterDesc.textContent = desc;
+            
+            // Обновляем точку на графике
+            updatePoint(x, y);
+        }
+        
+        function updatePoint(x, y) {
+            var scale = 20;
+            var cx = Math.min(Math.max(x * scale, -130), 130);
+            var cy = Math.min(Math.max(-y * scale, -130), 130);
+            
+            var circle = document.getElementById('pointCircle');
+            var label = document.getElementById('pointLabel');
+            
+            circle.setAttribute('cx', cx);
+            circle.setAttribute('cy', cy);
+            label.setAttribute('x', cx + 5);
+            label.setAttribute('y', cy - 5);
+            label.textContent = '(' + x + ', ' + y + ')';
+        }
+        
+        window.onload = function() {
+            updateQuarter();
+        };
+    </script>
+</body>
+</html>

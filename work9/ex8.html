@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 5 — Редирект по браузеру</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .browser-info {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .info-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(139, 92, 246, 0.2);
+        }
+        
+        .info-label {
+            color: #a78bfa;
+            width: 200px;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: #e2e8f0;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        
+        .redirect-notice {
+            background: rgba(251, 191, 36, 0.2);
+            border: 1px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>🌐 Задание 5</h1>
+            <p class="subtitle">Редирект в зависимости от браузера (navigator)</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="browser-info">
+                <h3 style="color: #a78bfa; margin-bottom: 20px;">🖥️ Информация о вашем браузере</h3>
+                
+                <div class="info-row">
+                    <span class="info-label">Название браузера:</span>
+                    <span class="info-value" id="browserName"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Кодовое имя:</span>
+                    <span class="info-value" id="browserCodeName"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Версия:</span>
+                    <span class="info-value" id="browserVersion"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Платформа:</span>
+                    <span class="info-value" id="browserPlatform"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">User Agent:</span>
+                    <span class="info-value" id="userAgent"></span>
+                </div>
+            </div>
+            
+            <div id="redirectMessage" class="redirect-notice">
+                <!-- Сообщение о редиректе появится здесь -->
+            </div>
+            
+            <button class="btn" onclick="checkBrowserAndRedirect()">🔄 Проверить и выполнить редирект</button>
+            <button class="btn-secondary" onclick="showBrowserInfo()">📊 Показать информацию</button>
+            
+            <div class="code-hint">
+                <strong>📝 Код редиректа:</strong><br>
+                if (navigator.appName.includes("Microsoft") || navigator.userAgent.includes("Trident")) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;window.location.href = "ex1.html";<br>
+                } else {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;window.location.href = "ex3.html";<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 5 выполнено — объект navigator, редирект</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Функция отображения информации о браузере
+        function showBrowserInfo() {
+            document.getElementById('browserName').textContent = navigator.appName || 'Не определено';
+            document.getElementById('browserCodeName').textContent = navigator.appCodeName || 'Не определено';
+            document.getElementById('browserVersion').textContent = navigator.appVersion || 'Не определено';
+            document.getElementById('browserPlatform').textContent = navigator.platform || 'Не определено';
+            document.getElementById('userAgent').textContent = navigator.userAgent || 'Не определено';
+        }
+        
+        // Функция проверки браузера и редиректа
+        function checkBrowserAndRedirect() {
+            var isIE = navigator.appName.includes("Microsoft") || 
+                       navigator.userAgent.includes("Trident") || 
+                       navigator.userAgent.includes("MSIE");
+            
+            var message = document.getElementById('redirectMessage');
+            
+            if (isIE) {
+                message.innerHTML = '🔄 Обнаружен Internet Explorer. Выполняется переход на ex1.html...';
+                message.style.background = 'rgba(59, 130, 246, 0.2)';
+                message.style.borderColor = '#3b82f6';
+                message.style.color = '#93c5fd';
+                
+                setTimeout(function() {
+                    window.location.href = 'ex1.html';
+                }, 1500);
+            } else {
+                message.innerHTML = '🔄 Обнаружен современный браузер. Выполняется переход на ex3.html...';
+                message.style.background = 'rgba(139, 92, 246, 0.2)';
+                message.style.borderColor = '#8b5cf6';
+                message.style.color = '#c4b5fd';
+                
+                setTimeout(function() {
+                    window.location.href = 'ex3.html';
+                }, 1500);
+            }
+        }
+        
+        // Показываем информацию при загрузке
+        window.onload = function() {
+            showBrowserInfo();
+            
+            // Определяем, является ли браузер IE
+            var isIE = navigator.appName.includes("Microsoft") || 
+                       navigator.userAgent.includes("Trident") || 
+                       navigator.userAgent.includes("MSIE");
+            
+            var message = document.getElementById('redirectMessage');
+            if (isIE) {
+                message.innerHTML = '⚠️ Обнаружен Internet Explorer. Нажмите кнопку для редиректа на ex1.html';
+            } else {
+                message.innerHTML = '✅ Обнаружен современный браузер. Нажмите кнопку для редиректа на ex3.html';
+            }
+        };
+    </script>
+</body>
+</html>

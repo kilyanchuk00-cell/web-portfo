@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №4 — Страница 5 (Фон и градиенты)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .bg-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .bg-box {
+            height: 120px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .bg-solid {
+            background-color: #8b5cf6;
+        }
+        
+        .bg-gradient-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .bg-gradient-2 {
+            background: linear-gradient(45deg, #3b82f6, #a78bfa, #f472b6);
+        }
+        
+        .bg-gradient-3 {
+            background: radial-gradient(circle, #c084fc 0%, #3b82f6 100%);
+        }
+        
+        .bg-gradient-4 {
+            background: repeating-linear-gradient(45deg, #8b5cf6 0px, #8b5cf6 10px, #3b82f6 10px, #3b82f6 20px);
+        }
+        
+        .bg-pattern {
+            background-color: #1e1b4b;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .bg-image {
+            background: linear-gradient(rgba(30, 27, 75, 0.7), rgba(30, 27, 75, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%238b5cf6"/></svg>');
+            background-size: cover, 50px 50px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную сайта</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Страница 5</h1>
+            <p>CSS-свойства: background, градиенты</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="page2.html">Страница 2</a>
+            <a href="page3.html">Страница 3</a>
+            <a href="page4.html">Страница 4</a>
+            <a href="page5.html" class="active">Страница 5</a>
+        </div>
+        
+        <div class="content">
+            <h2>🌈 background-color и background-image</h2>
+            
+            <div class="bg-demo">
+                <div class="bg-box bg-solid">
+                    background-color<br>#8b5cf6
+                </div>
+                <div class="bg-box bg-gradient-1">
+                    linear-gradient<br>135deg
+                </div>
+                <div class="bg-box bg-gradient-2">
+                    linear-gradient<br>многоцветный
+                </div>
+                <div class="bg-box bg-gradient-3">
+                    radial-gradient<br>круг
+                </div>
+                <div class="bg-box bg-gradient-4">
+                    repeating-linear<br>полоски
+                </div>
+                <div class="bg-box bg-pattern">
+                    background-image<br>сетка
+                </div>
+                <div class="bg-box bg-image">
+                    background-image<br>+ оверлей
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 30px;">📐 background: полная запись</h2>
+            <div class="explanation" style="margin-bottom: 20px;">
+                <code style="color: #fbbf24;">background: #1e1b4b url('image.jpg') no-repeat center/cover;</code>
+                <ul style="margin-top: 15px; margin-left: 20px; color: #94a3b8;">
+                    <li>#1e1b4b — цвет фона</li>
+                    <li>url('image.jpg') — изображение</li>
+                    <li>no-repeat — не повторять</li>
+                    <li>center — позиция</li>
+                    <li>/cover — размер (масштабирование с сохранением пропорций)</li>
+                </ul>
+            </div>
+            
+            <h2>✨ Свойства из задания:</h2>
+            <table class="info-table">
+                <tr>
+                    <th>Свойство</th>
+                    <th>Пример</th>
+                    <th>Описание</th>
+                </tr>
+                <tr>
+                    <td>font-family</td>
+                    <td>font-family: Arial, sans-serif;</td>
+                    <td>Шрифт текста</td>
+                </tr>
+                <tr>
+                    <td>font-size</td>
+                    <td>font-size: 1.2em;</td>
+                    <td>Размер шрифта</td>
+                </tr>
+                <tr>
+                    <td>font-weight</td>
+                    <td>font-weight: bold;</td>
+                    <td>Жирность шрифта</td>
+                </tr>
+                <tr>
+                    <td>color</td>
+                    <td>color: #e2e8f0;</td>
+                    <td>Цвет текста</td>
+                </tr>
+                <tr>
+                    <td>text-decoration</td>
+                    <td>text-decoration: underline;</td>
+                    <td>Подчёркивание, зачёркивание</td>
+                </tr>
+                <tr>
+                    <td>margin</td>
+                    <td>margin: 20px;</td>
+                    <td>Внешние отступы</td>
+                </tr>
+                <tr>
+                    <td>padding</td>
+                    <td>padding: 15px;</td>
+                    <td>Внутренние отступы</td>
+                </tr>
+                <tr>
+                    <td>background-color</td>
+                    <td>background-color: #8b5cf6;</td>
+                    <td>Цвет фона</td>
+                </tr>
+                <tr>
+                    <td>border</td>
+                    <td>border: 2px solid #a78bfa;</td>
+                    <td>Граница элемента</td>
+                </tr>
+                <tr>
+                    <td>display</td>
+                    <td>display: flex;</td>
+                    <td>Тип отображения</td>
+                </tr>
+                <tr>
+                    <td>float</td>
+                    <td>float: left;</td>
+                    <td>Обтекание</td>
+                </tr>
+                <tr>
+                    <td>position</td>
+                    <td>position: relative;</td>
+                    <td>Позиционирование</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 — Практическая работа №4 | <a href="page4.html">← Назад</a> | <a href="index.html">На главную →</a></p>
+        </div>
+    </div>
+</body>
+</html>

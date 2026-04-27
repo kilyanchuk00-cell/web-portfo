@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПР №5 — Динамический список</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-container {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .click-area {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 25px;
+            border-radius: 16px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .click-area:hover {
+            background: rgba(49, 46, 129, 0.6);
+            border-color: #8b5cf6;
+            cursor: pointer;
+        }
+        
+        .click-area p {
+            color: #cbd5e1;
+            font-size: 1.3em;
+            margin: 0;
+        }
+        
+        .click-hint {
+            color: #a78bfa;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .student-list {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .student-list h3 {
+            color: #a78bfa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #list {
+            list-style-type: decimal;
+            margin-left: 25px;
+            color: #e2e8f0;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+        
+        #list li {
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(139, 92, 246, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        #list li:last-child {
+            border-bottom: none;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .counter-badge {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            margin-left: 15px;
+        }
+        
+        .reset-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        
+        .reset-btn:hover {
+            background: rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+        
+        .code-block {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #fbbf24;
+            overflow-x: auto;
+        }
+        
+        .code-block pre {
+            color: #94a3b8;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+        }
+        
+        .code-block code {
+            color: #fbbf24;
+        }
+        
+        .empty-message {
+            color: #64748b;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .btn-secondary {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← На главную</a>
+    
+    <div class="container">
+        <header>
+            <h1>📋 Динамический список</h1>
+            <p class="subtitle">Практическая работа №5 — JavaScript и DOM</p>
+        </header>
+        
+        <div class="work-container">
+            <h2 style="color: #a78bfa; margin-bottom: 15px;">👥 Список группы</h2>
+            <p style="color: #cbd5e1; margin-bottom: 25px;">
+                Кликните на область ниже, чтобы добавить студента в список. 
+                Каждый клик добавляет следующего студента из массива.
+            </p>
+            
+            <!-- Область для клика -->
+            <div class="click-area" id="clickZone" onclick="add_to_list()">
+                <p>➕ <strong>Добавить в список</strong></p>
+                <div class="click-hint">Нажмите здесь или на кнопку ниже</div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 15px; margin: 15px 0;">
+                <button class="btn" onclick="add_to_list()">
+                    ➕ Добавить студента
+                </button>
+                <button class="btn-secondary" onclick="resetList()">
+                    🔄 Сбросить список
+                </button>
+            </div>
+            
+            <!-- Список группы -->
+            <div class="student-list">
+                <h3>
+                    📌 Студенты группы ИНФ-21
+                    <span class="counter-badge" id="counter">0 / 10</span>
+                    <button class="reset-btn" onclick="resetList()" style="margin-left: auto;">🗑️ Очистить</button>
+                </h3>
+                
+                <ul id="list">
+                    <li class="empty-message">Список пока пуст. Добавьте студентов!</li>
+                </ul>
+            </div>
+            
+            <!-- Пояснение кода -->
+            <div class="code-block">
+                <pre><code><span style="color: #a78bfa;">// Массив со списком группы</span>
+<span style="color: #c084fc;">var</span> arr = [<span style="color: #6ee7b7;">"Иванов Иван"</span>, <span style="color: #6ee7b7;">"Петрова Анна"</span>, <span style="color: #6ee7b7;">"Сидоров Максим"</span>, 
+           <span style="color: #6ee7b7;">"Козлова Елена"</span>, <span style="color: #6ee7b7;">"Новиков Дмитрий"</span>, <span style="color: #6ee7b7;">"Морозова Ольга"</span>,
+           <span style="color: #6ee7b7;">"Волков Алексей"</span>, <span style="color: #6ee7b7;">"Соколова Мария"</span>, <span style="color: #6ee7b7;">"Лебедев Артём"</span>,
+           <span style="color: #6ee7b7;">"Фёдорова Екатерина"</span>];
+<span style="color: #c084fc;">var</span> counter = <span style="color: #fbbf24;">0</span>;
+
+<span style="color: #c084fc;">function</span> <span style="color: #60a5fa;">add_to_list</span>() {
+    <span style="color: #94a3b8;">// Проверяем, есть ли ещё студенты в массиве</span>
+    <span style="color: #c084fc;">if</span> (<span style="color: #c084fc;">typeof</span>(arr[counter]) != <span style="color: #6ee7b7;">"undefined"</span>) {
+        <span style="color: #94a3b8;">// Получаем элемент списка</span>
+        <span style="color: #c084fc;">var</span> list = document.<span style="color: #60a5fa;">getElementById</span>(<span style="color: #6ee7b7;">'list'</span>);
+        
+        <span style="color: #94a3b8;">// Создаём новый элемент li</span>
+        <span style="color: #c084fc;">var</span> li = document.<span style="color: #60a5fa;">createElement</span>(<span style="color: #6ee7b7;">'LI'</span>);
+        
+        <span style="color: #94a3b8;">// Добавляем текст из массива</span>
+        li.innerHTML = arr[counter];
+        
+        <span style="color: #94a3b8;">// Вставляем элемент в конец списка</span>
+        list.<span style="color: #60a5fa;">appendChild</span>(li);
+        
+        <span style="color: #94a3b8;">// Увеличиваем счётчик</span>
+        counter++;
+        
+        <span style="color: #94a3b8;">// Обновляем счётчик на экране</span>
+        <span style="color: #60a5fa;">updateCounter</span>();
+    } <span style="color: #c084fc;">else</span> {
+        <span style="color: #60a5fa;">alert</span>(<span style="color: #6ee7b7;">"🎓 Все студенты уже добавлены в список!"</span>);
+    }
+}</code></pre>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Практическая работа №5 — динамическое изменение HTML-документа через DOM</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Массив со списком группы
+        var arr = [
+            "Иванов Иван",
+            "Петрова Анна", 
+            "Сидоров Максим",
+            "Козлова Елена",
+            "Новиков Дмитрий",
+            "Морозова Ольга",
+            "Волков Алексей",
+            "Соколова Мария",
+            "Лебедев Артём",
+            "Фёдорова Екатерина"
+        ];
+        
+        // Счётчик добавленных элементов
+        var counter = 0;
+        
+        // Флаг для отслеживания первого добавления (чтобы убрать заглушку)
+        var firstAdd = true;
+        
+        // Функция добавления студента в список
+        function add_to_list() {
+            // Проверяем, есть ли ещё элементы в массиве
+            if (typeof(arr[counter]) != "undefined") {
+                // Получаем элемент списка по id
+                var list = document.getElementById('list');
+                
+                // Если это первое добавление, очищаем список от заглушки
+                if (firstAdd) {
+                    list.innerHTML = '';
+                    firstAdd = false;
+                }
+                
+                // Создаём новый элемент li
+                var li = document.createElement('LI');
+                
+                // Добавляем текст из массива
+                li.innerHTML = arr[counter];
+                
+                // Вставляем элемент в конец списка
+                list.appendChild(li);
+                
+                // Увеличиваем счётчик
+                counter++;
+                
+                // Обновляем отображение счётчика
+                updateCounter();
+            } else {
+                alert("🎓 Все студенты уже добавлены в список!");
+            }
+        }
+        
+        // Функция обновления счётчика
+        function updateCounter() {
+            var counterElement = document.getElementById('counter');
+            if (counterElement) {
+                counterElement.textContent = counter + ' / ' + arr.length;
+                
+                // Если все добавлены, меняем цвет
+                if (counter === arr.length) {
+                    counterElement.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                }
+            }
+        }
+        
+        // Функция сброса списка
+        function resetList() {
+            var list = document.getElementById('list');
+            list.innerHTML = '<li class="empty-message">Список пока пуст. Добавьте студентов!</li>';
+            counter = 0;
+            firstAdd = true;
+            updateCounter();
+            
+            // Возвращаем исходный цвет счётчика
+            var counterElement = document.getElementById('counter');
+            if (counterElement) {
+                counterElement.style.background = 'linear-gradient(135deg, #8b5cf6, #3b82f6)';
+            }
+        }
+        
+        // Инициализация счётчика при загрузке
+        window.onload = function() {
+            updateCounter();
+        };
+    </script>
+</body>
+</html>

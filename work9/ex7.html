@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4 — Массивы</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .work-box {
+            background: rgba(30, 27, 75, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .array-section {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .array-section h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+        
+        .array-display {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            color: #e2e8f0;
+        }
+        
+        .array-item {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.3);
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            color: #e2e8f0;
+        }
+        
+        .code-hint {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К списку заданий</a>
+    
+    <div class="container">
+        <header>
+            <h1>📚 Задание 4</h1>
+            <p class="subtitle">Массивы: slice, разделение на точные и гуманитарные науки</p>
+        </header>
+        
+        <div class="work-box">
+            <div class="array-section">
+                <h3>📖 Все школьные предметы</h3>
+                <div id="allSubjects" class="array-display"></div>
+            </div>
+            
+            <div class="array-section">
+                <h3>🔬 Точные науки</h3>
+                <div id="exactSciences" class="array-display"></div>
+            </div>
+            
+            <div class="array-section">
+                <h3>📜 Гуманитарные науки</h3>
+                <div id="humanities" class="array-display"></div>
+            </div>
+            
+            <button class="btn" onclick="displayArrays()">🔄 Обновить отображение</button>
+            
+            <div class="code-hint">
+                <strong>📝 Код функции:</strong><br>
+                function splitSubjects() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var allSubjects = ["Математика", "Физика", "Химия", "Биология",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"История", "Литература", "Обществознание", "Английский"];<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var exactSciences = allSubjects.slice(0, 4);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;var humanities = allSubjects.slice(4, 8);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;// Вывод через document.write<br>
+                }
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание 4 выполнено — массивы, метод slice()</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Массив всех предметов
+        var allSubjects = [
+            "Математика", 
+            "Физика", 
+            "Химия", 
+            "Биология",
+            "История", 
+            "Литература", 
+            "Обществознание", 
+            "Английский язык"
+        ];
+        
+        // Разделяем на два массива с помощью slice
+        var exactSciences = allSubjects.slice(0, 4);    // Первые 4 предмета
+        var humanities = allSubjects.slice(4, 8);       // Остальные 4 предмета
+        
+        // Функция отображения массивов
+        function displayArrays() {
+            displayArray('allSubjects', allSubjects);
+            displayArray('exactSciences', exactSciences);
+            displayArray('humanities', humanities);
+        }
+        
+        function displayArray(elementId, array) {
+            var container = document.getElementById(elementId);
+            var html = '';
+            
+            for (var i = 0; i < array.length; i++) {
+                html += '<span class="array-item">' + array[i] + '</span>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // Вывод через document.write (как в оригинальном задании)
+        document.write('<div style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 12px; margin: 20px 0; color: #a78bfa;">');
+        document.write('<strong>📌 Вывод через document.write():</strong><br>');
+        document.write('Точные науки: ' + exactSciences.join(', ') + '<br>');
+        document.write('Гуманитарные науки: ' + humanities.join(', '));
+        document.write('</div>');
+        
+        // Отображаем массивы при загрузке
+        window.onload = function() {
+            displayArrays();
+            
+            // Перемещаем document.write вывод в нужное место
+            var dwOutput = document.querySelector('div[style*="background: rgba(139, 92, 246, 0.1)"]');
+            var codeHint = document.querySelector('.code-hint');
+            if (dwOutput && codeHint) {
+                codeHint.parentNode.insertBefore(dwOutput, codeHint);
+            }
+        };
+    </script>
+</body>
+</html>
